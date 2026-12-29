@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &806966690
+--- !u!1 &191892223
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,9 +127,100 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 806966693}
-  - component: {fileID: 806966692}
-  - component: {fileID: 806966691}
+  - component: {fileID: 191892224}
+  - component: {fileID: 191892225}
+  m_Layer: 0
+  m_Name: TunnelScene
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &191892224
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 191892223}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 620889907}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &191892225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 191892223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 056769c8839044df7ad383a9be52fe40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishTank::FishTank.TunnelSceneBuilder
+  config: {fileID: 11400000, guid: 674cc80e693ac47cab1004ea09b0a650, type: 2}
+  unlitMaterial: {fileID: 2100000, guid: e83f5b5f81d664320a54c00893bf8e1e, type: 2}
+  litMaterial: {fileID: 2100000, guid: 73aa2b2d21ef14d10a12871e66c2abb0, type: 2}
+  textMaterial: {fileID: 2100000, guid: a9c65f68b672643169a4f2d6cb86f5a9, type: 2}
+  tunnelDepthMm: 1000
+  ringSpacingMm: 200
+  lineWidthMm: 2
+  frontColor: {r: 1, g: 0.85, b: 0.1, a: 1}
+  tunnelColor: {r: 0.1, g: 0.9, b: 1, a: 1}
+  gridSpacingMm: 50
+  gridDepthMm: 2000
+  gridHalfWidthMm: 600
+  gridLineWidthMm: 1
+  gridColor: {r: 0.25, g: 0.4, b: 0.35, a: 1}
+--- !u!1 &620889906
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 620889907}
+  m_Layer: 0
+  m_Name: Tunnel World
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &620889907
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 620889906}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1903487640}
+  - {fileID: 191892224}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1530255560
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1530255563}
+  - component: {fileID: 1530255562}
+  - component: {fileID: 1530255561}
   m_Layer: 0
   m_Name: OffAxisCamera
   m_TagString: Untagged
@@ -137,27 +228,27 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &806966691
+--- !u!114 &1530255561
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 806966690}
+  m_GameObject: {fileID: 1530255560}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d186ed67cc91b4a449ea51b1a3a4531d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: FishTank::FishTank.OffAxisCamera
   config: {fileID: 11400000, guid: 674cc80e693ac47cab1004ea09b0a650, type: 2}
-  eyeProvider: {fileID: 1999724305}
---- !u!20 &806966692
+  eyeProvider: {fileID: 1849387437}
+--- !u!20 &1530255562
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 806966690}
+  m_GameObject: {fileID: 1530255560}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
@@ -202,22 +293,22 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!4 &806966693
+--- !u!4 &1530255563
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 806966690}
+  m_GameObject: {fileID: 1530255560}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1999724306}
+  m_Father: {fileID: 1849387438}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1785948268
+--- !u!1 &1849387434
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -225,8 +316,94 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1785948270}
-  - component: {fileID: 1785948269}
+  - component: {fileID: 1849387438}
+  - component: {fileID: 1849387437}
+  - component: {fileID: 1849387436}
+  - component: {fileID: 1849387435}
+  m_Layer: 0
+  m_Name: FishTankRig
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1849387435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1849387434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 228d3bfc66f72451995037e718a26196, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishTank::FishTank.FishTankHud
+  source: {fileID: 1530255561}
+  visible: 1
+  sceneKeys: 
+--- !u!114 &1849387436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1849387434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec008267f2d704bd694e6654683a91be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishTank::FishTank.WindowDisplay
+  source: {fileID: 1530255561}
+  targetDisplay: 0
+--- !u!114 &1849387437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1849387434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7afd972300c144db5a973b56526a6abd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishTank::FishTank.KeyboardEyeProvider
+  startEyeMm: {x: 0, y: 0, z: 450}
+  speedMmPerSec: 150
+  minZMm: 80
+  maxZMm: 3000
+  maxLateralMm: 1500
+  autoTour: 0
+  tourRadiiMm: {x: 350, y: 220}
+  tourHeightMm: 350
+  tourPeriodSec: 16
+  tourCatchUpMmPerSec: 500
+--- !u!4 &1849387438
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1849387434}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1530255563}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1903487639
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1903487640}
+  - component: {fileID: 1903487641}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -234,13 +411,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!108 &1785948269
+--- !u!4 &1903487640
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1903487639}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.3303661, y: 0.24321036, z: -0.08852133, w: 0.9076734}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 620889907}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!108 &1903487641
 Light:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1785948268}
+  m_GameObject: {fileID: 1903487639}
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 1
@@ -299,167 +491,9 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!4 &1785948270
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1785948268}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.3303661, y: 0.24321036, z: -0.08852133, w: 0.9076734}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1999724302
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1999724306}
-  - component: {fileID: 1999724305}
-  - component: {fileID: 1999724304}
-  - component: {fileID: 1999724303}
-  m_Layer: 0
-  m_Name: FishTankRig
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1999724303
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999724302}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 228d3bfc66f72451995037e718a26196, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FishTank::FishTank.FishTankHud
-  source: {fileID: 806966691}
-  visible: 1
---- !u!114 &1999724304
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999724302}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec008267f2d704bd694e6654683a91be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FishTank::FishTank.WindowDisplay
-  source: {fileID: 806966691}
---- !u!114 &1999724305
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999724302}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7afd972300c144db5a973b56526a6abd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FishTank::FishTank.KeyboardEyeProvider
-  startEyeMm: {x: 0, y: 0, z: 450}
-  speedMmPerSec: 150
-  minZMm: 80
-  maxZMm: 3000
-  maxLateralMm: 1500
-  autoTour: 0
-  tourRadiiMm: {x: 350, y: 220}
-  tourHeightMm: 350
-  tourPeriodSec: 16
-  tourCatchUpMmPerSec: 500
---- !u!4 &1999724306
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999724302}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 806966693}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2128493998
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2128494000}
-  - component: {fileID: 2128493999}
-  m_Layer: 0
-  m_Name: TunnelScene
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2128493999
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2128493998}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 056769c8839044df7ad383a9be52fe40, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FishTank::FishTank.TunnelSceneBuilder
-  config: {fileID: 11400000, guid: 674cc80e693ac47cab1004ea09b0a650, type: 2}
-  unlitMaterial: {fileID: 2100000, guid: e83f5b5f81d664320a54c00893bf8e1e, type: 2}
-  litMaterial: {fileID: 2100000, guid: 73aa2b2d21ef14d10a12871e66c2abb0, type: 2}
-  textMaterial: {fileID: 2100000, guid: a9c65f68b672643169a4f2d6cb86f5a9, type: 2}
-  tunnelDepthMm: 1000
-  ringSpacingMm: 200
-  lineWidthMm: 2
-  frontColor: {r: 1, g: 0.85, b: 0.1, a: 1}
-  tunnelColor: {r: 0.1, g: 0.9, b: 1, a: 1}
-  gridSpacingMm: 50
-  gridDepthMm: 2000
-  gridHalfWidthMm: 600
-  gridLineWidthMm: 1
-  gridColor: {r: 0.25, g: 0.4, b: 0.35, a: 1}
---- !u!4 &2128494000
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2128493998}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1785948270}
-  - {fileID: 1999724306}
-  - {fileID: 2128494000}
+  - {fileID: 1849387438}
+  - {fileID: 620889907}

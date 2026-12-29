@@ -20,9 +20,13 @@ namespace FishTank
         [Header("Markers (stage B, not measured yet)")]
         public float markerSizeMm = 40f;
         [Tooltip("Marker centres in W (x, y) for ID 0-3: top-left, top-right, bottom-right, bottom-left.")]
-        public Vector2[] markerCentersWMm = new Vector2[4];
+        public Vector2[] markerCentersWMm = { new Vector2(-207f, 112f), new Vector2(207f, 112f), new Vector2(207f, -112f), new Vector2(-207f, -112f) };
+        [Tooltip("How each marker was glued: quarter turns clockwise, seen from the front (0 = upright).")]
+        public int[] markerQuarterTurns = new int[4];
         [Tooltip("z_W of the marker plane; negative = below the screen surface.")]
         public float markerPlaneOffsetMm = 0f;
+        [Tooltip("Set this after the real screen and markers were measured.")]
+        public bool measured;
 
         public float Aspect => screenWidthMm / screenHeightMm;
         public int RtHeightPx => Mathf.Max(1, Mathf.RoundToInt(rtWidthPx / Aspect));
@@ -36,6 +40,20 @@ namespace FishTank
                 new Vector3(-x, y, 0f), new Vector3(x, y, 0f),
                 new Vector3(x, -y, 0f), new Vector3(-x, -y, 0f)
             };
+        }
+
+        /// <summary>Marker corners in W in ArUco order (top-left, top-right, bottom-right, bottom-left of the marker itself).</summary>
+        public Vector3[] MarkerCornersW(int id)
+        {
+            float s = markerSizeMm / 2f;
+            Vector2[] upright = { new Vector2(-s, s), new Vector2(s, s), new Vector2(s, -s), new Vector2(-s, -s) };
+            var result = new Vector3[4];
+            for (int i = 0; i < 4; i++)
+            {
+                Vector2 c = markerCentersWMm[id] + upright[(i + markerQuarterTurns[id] % 4 + 4) % 4];
+                result[i] = new Vector3(c.x, c.y, markerPlaneOffsetMm);
+            }
+            return result;
         }
     }
 }

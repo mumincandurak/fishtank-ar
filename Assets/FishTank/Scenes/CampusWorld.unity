@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &732925043
+--- !u!1 &60433647
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,77 +127,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 732925045}
-  - component: {fileID: 732925044}
-  m_Layer: 0
-  m_Name: CampusWorld
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &732925044
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 732925043}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15c1464dc5f984afea6b16b36163af4c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FishTank::FishTank.CampusWorldBuilder
-  signMaterial: {fileID: 2100000, guid: 2341722a544a2467dbc24d1919b59020, type: 2}
-  glassMaterial: {fileID: 2100000, guid: 3fc912327f7d74137a911bad109d3dc2, type: 2}
-  screenMaterial: {fileID: 2100000, guid: d96e2f4f84158422dac4b3118c3a2f77, type: 2}
-  membraneMaterial: {fileID: 2100000, guid: 30dcc0aa6c8b9495fa176d25604a35ee, type: 2}
-  config: {fileID: 11400000, guid: 674cc80e693ac47cab1004ea09b0a650, type: 2}
-  campusJson: {fileID: 4900000, guid: 428ad27fd2ec745de8529b39af7728ed, type: 3}
-  solidMaterial: {fileID: 2100000, guid: c6f6bf308054d4739b00bf4c6eba09b1, type: 2}
-  cloudMaterial: {fileID: 2100000, guid: 4a33699224b4a4782a421dd9127bd997, type: 2}
-  logoMaterial: {fileID: 2100000, guid: 554f777a2c81e4df090d0d6f84839fbe, type: 2}
-  sunDirection: {x: -0.55, y: 0.3, z: 1}
-  movingMaterial: {fileID: 2100000, guid: d4d4ec8d641de4fe090e5bcaa144c440, type: 2}
-  groundZMm: 700
-  metersToMm: 1.54
-  heightExaggeration: 2
-  groundSizeMm: 16000
-  detailRadiusM: 900
-  carCount: 110
-  carSize: 1.5
-  peopleCount: 320
-  peopleSize: 3
-  timeLapse: 1.6
-  wallDepthMm: 50
-  cloudCount: 7
-  shadowDistanceMm: 3500
---- !u!4 &732925045
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 732925043}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1388710901
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1388710904}
-  - component: {fileID: 1388710903}
-  - component: {fileID: 1388710902}
+  - component: {fileID: 60433650}
+  - component: {fileID: 60433649}
+  - component: {fileID: 60433648}
   m_Layer: 0
   m_Name: OffAxisCamera
   m_TagString: Untagged
@@ -205,27 +137,27 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1388710902
+--- !u!114 &60433648
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1388710901}
+  m_GameObject: {fileID: 60433647}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d186ed67cc91b4a449ea51b1a3a4531d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: FishTank::FishTank.OffAxisCamera
   config: {fileID: 11400000, guid: 674cc80e693ac47cab1004ea09b0a650, type: 2}
-  eyeProvider: {fileID: 1519462553}
---- !u!20 &1388710903
+  eyeProvider: {fileID: 2035396822}
+--- !u!20 &60433649
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1388710901}
+  m_GameObject: {fileID: 60433647}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
@@ -270,22 +202,22 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!4 &1388710904
+--- !u!4 &60433650
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1388710901}
+  m_GameObject: {fileID: 60433647}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1519462554}
+  m_Father: {fileID: 2035396823}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1507753657
+--- !u!1 &258406642
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -293,49 +225,67 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1507753659}
-  - component: {fileID: 1507753658}
+  - component: {fileID: 258406643}
+  - component: {fileID: 258406644}
   m_Layer: 0
-  m_Name: Butterflies
+  m_Name: CampusWorld
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1507753658
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1507753657}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 198b060f412bd4eaf8015a1b6d62da2b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FishTank::FishTank.ButterflyFlight
-  window: {fileID: 1388710902}
-  wingMaterial: {fileID: 2100000, guid: 9004b242772c84678bcb9910912f841d, type: 2}
-  bodyMaterial: {fileID: 2100000, guid: d4d4ec8d641de4fe090e5bcaa144c440, type: 2}
-  flying: 1
-  wingLengthMm: 30
-  swarmCount: 16
---- !u!4 &1507753659
+--- !u!4 &258406643
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1507753657}
+  m_GameObject: {fileID: 258406642}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1378793600}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1519462552
+--- !u!114 &258406644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 258406642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15c1464dc5f984afea6b16b36163af4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishTank::FishTank.CampusWorldBuilder
+  signMaterial: {fileID: 2100000, guid: 2341722a544a2467dbc24d1919b59020, type: 2}
+  glassMaterial: {fileID: 2100000, guid: 3fc912327f7d74137a911bad109d3dc2, type: 2}
+  screenMaterial: {fileID: 2100000, guid: d96e2f4f84158422dac4b3118c3a2f77, type: 2}
+  membraneMaterial: {fileID: 2100000, guid: 30dcc0aa6c8b9495fa176d25604a35ee, type: 2}
+  config: {fileID: 11400000, guid: 674cc80e693ac47cab1004ea09b0a650, type: 2}
+  campusJson: {fileID: 4900000, guid: 428ad27fd2ec745de8529b39af7728ed, type: 3}
+  solidMaterial: {fileID: 2100000, guid: c6f6bf308054d4739b00bf4c6eba09b1, type: 2}
+  cloudMaterial: {fileID: 2100000, guid: 4a33699224b4a4782a421dd9127bd997, type: 2}
+  logoMaterial: {fileID: 2100000, guid: 554f777a2c81e4df090d0d6f84839fbe, type: 2}
+  sunDirection: {x: -0.55, y: 0.3, z: 1}
+  movingMaterial: {fileID: 2100000, guid: d4d4ec8d641de4fe090e5bcaa144c440, type: 2}
+  groundZMm: 700
+  metersToMm: 1.54
+  heightExaggeration: 2
+  groundSizeMm: 16000
+  detailRadiusM: 900
+  carCount: 110
+  carSize: 1.5
+  peopleCount: 320
+  peopleSize: 3
+  timeLapse: 1.6
+  wallDepthMm: 50
+  cloudCount: 7
+  shadowDistanceMm: 3500
+--- !u!1 &682378273
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -343,93 +293,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1519462554}
-  - component: {fileID: 1519462553}
-  - component: {fileID: 1519462556}
-  - component: {fileID: 1519462555}
-  m_Layer: 0
-  m_Name: FishTankRig
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1519462553
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1519462552}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7afd972300c144db5a973b56526a6abd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FishTank::FishTank.KeyboardEyeProvider
-  startEyeMm: {x: 0, y: 49, z: 245}
-  speedMmPerSec: 150
-  minZMm: 80
-  maxZMm: 3000
-  maxLateralMm: 1500
-  autoTour: 0
-  tourRadiiMm: {x: 350, y: 220}
-  tourHeightMm: 350
-  tourPeriodSec: 16
-  tourCatchUpMmPerSec: 500
---- !u!4 &1519462554
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1519462552}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1388710904}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1519462555
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1519462552}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 228d3bfc66f72451995037e718a26196, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FishTank::FishTank.FishTankHud
-  source: {fileID: 1388710902}
-  visible: 1
-  sceneKeys: ', P butterfly'
---- !u!114 &1519462556
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1519462552}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec008267f2d704bd694e6654683a91be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FishTank::FishTank.WindowDisplay
-  source: {fileID: 1388710902}
---- !u!1 &1880145605
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1880145607}
-  - component: {fileID: 1880145606}
+  - component: {fileID: 682378274}
+  - component: {fileID: 682378275}
   m_Layer: 0
   m_Name: Sun
   m_TagString: Untagged
@@ -437,13 +302,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!108 &1880145606
+--- !u!4 &682378274
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 682378273}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.12414151, y: -0.24672918, z: -0.031886585, w: 0.96057117}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 0.99999994, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1378793600}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!108 &682378275
 Light:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1880145605}
+  m_GameObject: {fileID: 682378273}
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 1
@@ -502,26 +382,179 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!4 &1880145607
+--- !u!1 &1378793599
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1378793600}
+  m_Layer: 0
+  m_Name: Campus World
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1378793600
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1880145605}
+  m_GameObject: {fileID: 1378793599}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.12414151, y: -0.24672918, z: -0.031886585, w: 0.96057117}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 682378274}
+  - {fileID: 258406643}
+  - {fileID: 2084941101}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2035396821
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2035396823}
+  - component: {fileID: 2035396822}
+  - component: {fileID: 2035396825}
+  - component: {fileID: 2035396824}
+  m_Layer: 0
+  m_Name: FishTankRig
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2035396822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035396821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7afd972300c144db5a973b56526a6abd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishTank::FishTank.KeyboardEyeProvider
+  startEyeMm: {x: 0, y: 49, z: 245}
+  speedMmPerSec: 150
+  minZMm: 80
+  maxZMm: 3000
+  maxLateralMm: 1500
+  autoTour: 0
+  tourRadiiMm: {x: 350, y: 220}
+  tourHeightMm: 350
+  tourPeriodSec: 16
+  tourCatchUpMmPerSec: 500
+--- !u!4 &2035396823
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035396821}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 60433650}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2035396824
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035396821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 228d3bfc66f72451995037e718a26196, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishTank::FishTank.FishTankHud
+  source: {fileID: 60433648}
+  visible: 1
+  sceneKeys: ', P butterfly'
+--- !u!114 &2035396825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035396821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec008267f2d704bd694e6654683a91be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishTank::FishTank.WindowDisplay
+  source: {fileID: 60433648}
+  targetDisplay: 0
+--- !u!1 &2084941100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2084941101}
+  - component: {fileID: 2084941102}
+  m_Layer: 0
+  m_Name: Butterflies
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2084941101
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2084941100}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1378793600}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2084941102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2084941100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 198b060f412bd4eaf8015a1b6d62da2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishTank::FishTank.ButterflyFlight
+  window: {fileID: 60433648}
+  wingMaterial: {fileID: 2100000, guid: 9004b242772c84678bcb9910912f841d, type: 2}
+  bodyMaterial: {fileID: 2100000, guid: d4d4ec8d641de4fe090e5bcaa144c440, type: 2}
+  flying: 1
+  wingLengthMm: 30
+  swarmCount: 16
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1880145607}
-  - {fileID: 1519462554}
-  - {fileID: 732925045}
-  - {fileID: 1507753659}
+  - {fileID: 2035396823}
+  - {fileID: 1378793600}

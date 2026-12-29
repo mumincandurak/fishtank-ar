@@ -113,7 +113,11 @@ namespace FishTank
             int w = config.rtWidthPx, h = config.RtHeightPx;
             if (_rt != null && _rt.width == w && _rt.height == h) return;
             ReleaseTexture();
-            _rt = new RenderTexture(w, h, 24) { name = "WindowRT", antiAliasing = 4 };
+            _rt = new RenderTexture(w, h, 24) 
+            {
+                // Mipmaps: the compositor shows the window much smaller than the texture.
+                name = "WindowRT", antiAliasing = 4, useMipMap = true, autoGenerateMips = true, filterMode = FilterMode.Trilinear, anisoLevel = 8
+            };
             _cam.targetTexture = _rt;
         }
 

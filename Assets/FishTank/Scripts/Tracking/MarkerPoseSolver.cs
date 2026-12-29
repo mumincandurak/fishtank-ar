@@ -1,0 +1,143 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using OpenCVForUnity.CoreModule;
+using OpenCVForUnity.GeometryModule;
+using OpenCVForUnity.ObjdetectModule;
+using UnityEngine;
+
+namespace FishTank
+{
+    /// <summary>Finds the four ArUco markers around the screen and computes the camera pose in W.</summary>
+    public sealed class MarkerPoseSolver : IDisposable
+    {
+        readonly ArucoDetector _detector;
+        readonly Mat _ids = new Mat(), _k = new Mat(3, 3, CvType.CV_64FC1);
+        readonly MatOfDouble _dist;
+        readonly CameraCalibration _calibration;
+        readonly List<Mat> _corners = new List<Mat>();
+        readonly float[] _buffer = new float[8];
+
+        /// <summary>Detected corners (pixels) by marker ID.</summary>
+        public Dictionary<int, Vector2[]> Markers { get; } = new Dictionary<int, Vector2[]>();
+        /// <summary>RMS reprojection error of the marker corners, pixels.</summary>
+        public double RmsPx { get; private set; }
+        /// <summary>Error of the rejected second solution divided by the error of the chosen one.</summary>
+        public double Ambiguity { get; private set; }
+
+        public MarkerPoseSolver(CameraCalibration calibration)
+        {
+            _calibration = calibration;
+            _k.put(0, 0, calibration.k);
+            _dist = new MatOfDouble(calibration.dist);
+            var p = new DetectorParameters();
+            p.set_cornerRefinementMethod(Objdetect.CORNER_REFINE_SUBPIX);
+            // Search window: half a marker cell, at most 8 px (best corner accuracy in the simulation).
+            p.set_cornerRefinementWinSize(8);
+            p.set_relativeCornerRefinmentWinSize(0.5f);
+            p.set_cornerRefinementMaxIterations(50);
+            p.set_cornerRefinementMinAccuracy(0.01);
+            _detector = new ArucoDetector(Objdetect.getPredefinedDictionary(Objdetect.DICT_4X4_50), p);
+        }
+
+        /// <summary>Fills Markers from a grey image.</summary>
+        public int Detect(Mat gray)
+        {
+            foreach (Mat m in _corners) m.Dispose();
+            _corners.Clear();
+            Markers.Clear();
+            _detector.detectMarkers(gray, _corners, _ids);
+            var ids = new int[_corners.Count];
+            if (ids.Length > 0) _ids.get(0, 0, ids);
+            for (int i = 0; i < ids.Length; i++)
+            {
+                _corners[i].get(0, 0, _buffer);
+                Markers[ids[i]] = Enumerable.Range(0, 4).Select(c => new Vector2(_buffer[2 * c], _buffer[2 * c + 1])).ToArray();
+            }
+            return Markers.Count;
+        }
+
+        /// <summary>Pose from all visible markers of the layout. previous helps to choose between the two planar solutions.</summary>
+        public bool TrySolve(ScreenConfig config, Vector3? previousEye, out CameraPose pose)
+        {
+            pose = default;
+            var world = new List<Vector3>();
+            var image = new List<Vector2>();
+            for (int id = 0; id < 4; id++)
+            {
+                if (!Markers.TryGetValue(id, out Vector2[] c)) continue;
+                world.AddRange(config.MarkerCornersW(id));
+                image.AddRange(c);
+            }
+            if (world.Count == 0) return false;
+
+            // IPPE needs the points in a plane z = 0, so the marker plane is moved there: X_M = X_W − (0, 0, h).
+            float h = world.Average(p => p.z);
+            using var flat = new MatOfPoint3f(world.Select(p => new Point3(p.x, p.y, 0)).ToArray());
+            using var exact = new MatOfPoint3f(world.Select(p => new Point3(p.x, p.y, p.z)).ToArray());
+            using var pixels = new MatOfPoint2f(image.Select(p => new Point(p.x, p.y)).ToArray());
+            var rvecs = new List<Mat>();
+            var tvecs = new List<Mat>();
+            try
+            {
+                int n = Geometry.solvePnPGeneric(flat, pixels, _k, _dist, rvecs, tvecs, false, Geometry.SOLVEPNP_IPPE);
+                var found = new List<(CameraPose pose, double rms)>();
+                for (int i = 0; i < n; i++)
+                {
+                    // X_C = R·X_M + t_M = R·X_W + (t_M − R·(0, 0, h))
+                    CameraPose p = ToPose(rvecs[i], tvecs[i]);
+                    for (int a = 0; a < 3; a++) p.t[a] -= p.r[3 * a + 2] * h;
+                    tvecs[i].put(0, 0, p.t);
+                    Geometry.solvePnPRefineLM(exact, pixels, _k, _dist, rvecs[i], tvecs[i]);
+                    p = ToPose(rvecs[i], tvecs[i]);
+                    // The eye must be in front of the screen.
+                    if (p.EyeW.z > 1f) found.Add((p, Rms(p, world, image)));
+                }
+                if (found.Count == 0) return false;
+                found.Sort((a, b) => a.rms.CompareTo(b.rms));
+                int pick = 0;
+                Ambiguity = found.Count > 1 ? found[1].rms / Math.Max(found[0].rms, 1e-6) : double.PositiveInfinity;
+                // Nearly equal errors: the image cannot decide, so stay with the solution near the last eye.
+                if (previousEye is Vector3 e && Ambiguity < 2.0 &&
+                    Vector3.Distance(found[1].pose.EyeW, e) < Vector3.Distance(found[0].pose.EyeW, e)) pick = 1;
+                pose = found[pick].pose;
+                RmsPx = found[pick].rms;
+                return !double.IsNaN(RmsPx);
+            }
+            finally
+            {
+                foreach (Mat m in rvecs.Concat(tvecs)) m.Dispose();
+            }
+        }
+
+        double Rms(CameraPose pose, List<Vector3> world, List<Vector2> image)
+        {
+            double sum = 0;
+            for (int i = 0; i < world.Count; i++)
+            {
+                if (!pose.TryProject(world[i], _calibration, out Vector2 p)) return double.PositiveInfinity;
+                sum += (p - image[i]).sqrMagnitude;
+            }
+            return Math.Sqrt(sum / world.Count);
+        }
+
+        static CameraPose ToPose(Mat rvec, Mat tvec)
+        {
+            using var r = new Mat();
+            Geometry.Rodrigues(rvec, r);
+            var pose = new CameraPose { r = new double[9], t = new double[3] };
+            r.get(0, 0, pose.r);
+            tvec.get(0, 0, pose.t);
+            return pose;
+        }
+
+        public void Dispose()
+        {
+            foreach (Mat m in _corners) m.Dispose();
+            _ids.Dispose();
+            _k.Dispose();
+            _dist.Dispose();
+            _detector.Dispose();
+        }
+    }
+}

@@ -21,8 +21,23 @@ namespace FishTank.EditorTools
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             RenderSettings.skybox = null;
             RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.38f, 0.43f, 0.52f);
+            RenderSettings.ambientLight = Ambient;
+            OffAxisCamera rig = FishTankRig.CreateRig();
+            // Opening view chosen by trying positions in the running scene; R returns to it.
+            ((KeyboardEyeProvider)rig.eyeProvider).startEyeMm = new Vector3(0f, 49f, 245f);
+            rig.GetComponent<Camera>().backgroundColor = Background;
+            rig.transform.parent.GetComponent<FishTankHud>().sceneKeys = ", P butterfly";
+            CreateWorld(rig);
+            AssetDatabase.SaveAssets();
+            EditorSceneManager.SaveScene(scene, ScenePath);
+        }
 
+        public static readonly Color Ambient = new Color(0.38f, 0.43f, 0.52f), Background = new Color(0.55f, 0.56f, 0.45f);
+
+        /// <summary>Sun, campus and butterflies below one root object.</summary>
+        public static GameObject CreateWorld(OffAxisCamera rig)
+        {
+            var root = new GameObject("Campus World");
             // Sun: from the viewer's side (-z) down to the ground (+z), slanted so that shadows show the heights.
             var sun = new GameObject("Sun").AddComponent<Light>();
             sun.type = LightType.Directional;
@@ -32,11 +47,6 @@ namespace FishTank.EditorTools
             sun.shadowNormalBias = 0.3f;
             sun.shadows = LightShadows.Soft;
             sun.shadowStrength = 0.8f;
-
-            OffAxisCamera rig = FishTankRig.CreateRig();
-            // Opening view chosen by trying positions in the running scene; R returns to it.
-            ((KeyboardEyeProvider)rig.eyeProvider).startEyeMm = new Vector3(0f, 49f, 245f);
-            rig.GetComponent<Camera>().backgroundColor = new Color(0.55f, 0.56f, 0.45f);
 
             var world = new GameObject("CampusWorld").AddComponent<CampusWorldBuilder>();
             world.config = rig.config;
@@ -78,10 +88,9 @@ namespace FishTank.EditorTools
             butterfly.wingMaterial = SceneMaterials.Get("ButterflyWing", "FishTank/ButterflyWing");
             butterfly.wingMaterial.mainTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(wing);
             EditorUtility.SetDirty(butterfly.wingMaterial);
-            Object.FindAnyObjectByType<FishTankHud>().sceneKeys = ", P butterfly";
             sun.transform.rotation = Quaternion.LookRotation(world.sunDirection);
-            AssetDatabase.SaveAssets();
-            EditorSceneManager.SaveScene(scene, ScenePath);
+            foreach (Component c in new Component[] { sun, world, butterfly }) c.transform.SetParent(root.transform, true);
+            return root;
         }
 
         static Texture2D LoadLogo()

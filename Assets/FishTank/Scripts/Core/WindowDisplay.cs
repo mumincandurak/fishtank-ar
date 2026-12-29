@@ -11,6 +11,8 @@ namespace FishTank
     public class WindowDisplay : MonoBehaviour
     {
         public OffAxisCamera source;
+        [Tooltip("0 = Display 1, 1 = Display 2 (a second Game view on the physical monitor).")]
+        public int targetDisplay;
 
         RawImage _image;
         AspectRatioFitter _fitter;
@@ -25,10 +27,15 @@ namespace FishTank
             cam.backgroundColor = Color.black;
             cam.cullingMask = 0;
             cam.depth = -100;
+            cam.targetDisplay = targetDisplay;
 
             var canvasGo = new GameObject("DisplayCanvas");
             canvasGo.transform.SetParent(transform, false);
-            canvasGo.AddComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+            var canvas = canvasGo.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.targetDisplay = targetDisplay;
+            // In a build further monitors have to be switched on.
+            if (!Application.isEditor && targetDisplay > 0 && targetDisplay < Display.displays.Length) Display.displays[targetDisplay].Activate();
 
             var imageGo = new GameObject("WindowImage");
             imageGo.transform.SetParent(canvasGo.transform, false);

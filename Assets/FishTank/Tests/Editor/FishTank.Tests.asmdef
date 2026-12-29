@@ -1,10 +1,10 @@
 {
     "name": "FishTank.Tests",
     "rootNamespace": "FishTank.Tests",
-    "references": ["FishTank", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+    "references": ["FishTank", "FishTank.Tracking", "EnoxSoftware.OpenCVForUnity", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
     "includePlatforms": ["Editor"],
     "overrideReferences": true,
-    "precompiledReferences": ["nunit.framework.dll"],
+    "precompiledReferences": ["nunit.framework.dll", "EnoxSoftware.OpenCVForUnityTrialVersion.dll"],
     "autoReferenced": false,
     "defineConstraints": ["UNITY_INCLUDE_TESTS"]
 }

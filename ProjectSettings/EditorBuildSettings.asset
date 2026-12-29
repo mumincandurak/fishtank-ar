@@ -6,6 +6,15 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/FishTank/Scenes/Main.unity
+    guid: 97005965796304ac494f28eea1913fcf
+  - enabled: 1
+    path: Assets/FishTank/Scenes/CampusWorld.unity
+    guid: ec1d5c19f28d5428dbd9626b171803a0
+  - enabled: 1
+    path: Assets/FishTank/Scenes/TunnelTest.unity
+    guid: f5701acbf525349969d837357763395c
+  - enabled: 1
     path: Assets/OpenCVForUnity/Examples/OpenCVForUnityExample.unity
     guid: c1089b6c5cb5b0742be92732f5bdc172
   - enabled: 1

@@ -15,7 +15,7 @@ Teslim: **8 Ocak 2027**. Ödev metni: `docs/CSE_462_562_Project.pdf` (varsa).
 
 ## Ortam
 - macOS (Apple Silicon, MacBook Pro M5 Pro), **Unity 6.7 LTS (6000.7.0f1)**, **Built-in Render Pipeline**.
-- **OpenCV for Unity 3.0.5 (Enox) – deneme sürümü**: `Assets/OpenCVForUnity/`. **Bu klasöre asla dokunma, değiştirme.** API, OpenCV Java API'sinin klonudur (`OpenCVForUnity.CoreModule.Mat`, `Calib3dModule.Calib3d`, `ObjdetectModule.ArucoDetector` vb.). Doğru kullanım için örneklere bak: `Assets/OpenCVForUnity/Examples/MainModules/objdetect/ArUcoExample/ArUcoExample.cs`, `ArUcoCameraCalibrationExample.cs`, `CameraParameters.cs`.
+- **OpenCV for Unity 3.0.5 (Enox) – deneme sürümü**: `Assets/OpenCVForUnity/`. **Bu klasöre asla dokunma, değiştirme.** API, OpenCV Java API'sinin klonudur (`OpenCVForUnity.CoreModule.Mat`, `ObjdetectModule.ArucoDetector` vb.). Bu sürüm OpenCV 5 düzeninde: solvePnP, projectPoints, Rodrigues **`GeometryModule.Geometry`** içinde (`Calib3d` değil), marker sabitleri `Objdetect` içinde. Doğru kullanım için örneklere bak: `Assets/OpenCVForUnity/Examples/MainModules/objdetect/ArUcoExample/ArUcoExample.cs`, `ArUcoCameraCalibrationExample.cs`, `CameraParameters.cs`.
 - Deneme sürümü giriş görüntüsüne "OpenCV for Unity" filigranı çiziyor; ileride paralı sürüm alınabilir. Kod bundan bağımsız olmalı.
 - Kamera kaynağı: `MultiSourceToMatHelper` + `WebCamTextureToMatHelper`, cihaz adı **"Mümincan Kamerası"**, 1280×720, 30 fps. Örnek sahnelerde çalışan kurulum: `ArUcoExample_Built-in.unity`. `FlipHorizontal` **kapalı** olmalı (aynalama geometriyi bozar).
 - **Kamera kalibrasyonu yapıldı** (iPhone, 1280×720, 16 kare, satranç tahtası 5×7 iç köşe, 29 mm):
@@ -73,5 +73,5 @@ docs/                planlar, rapor notları
 
 ## Aşamalar
 - **A (şimdi, donanımsız):** off-axis kamera + klavyeyle taklit göz + tünel test sahnesi + sanal dünya (minyatür GTÜ). → `docs/ASAMA_A.md`
-- **B (marker'lar yapıştırılınca):** marker tespiti, solvePnP, göz, Kalman, compositing, gerçek kamerayla tünel testi.
+- **B (kod hazır, simüle kamerayla test edildi; gerçek ölçüler ve gerçek kamera testi bekliyor → `docs/ASAMA_B.md`):** marker tespiti, solvePnP, göz, Kalman, compositing, gerçek kamerayla tünel testi.
 - **C:** ölçümler (reprojection/köşe hatası, jitter, fps, gecikme), video, rapor, README.

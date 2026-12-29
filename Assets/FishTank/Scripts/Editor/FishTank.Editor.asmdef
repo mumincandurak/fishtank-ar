@@ -1,7 +1,7 @@
 {
     "name": "FishTank.Editor",
     "rootNamespace": "FishTank.EditorTools",
-    "references": ["FishTank"],
+    "references": ["FishTank", "FishTank.Tracking", "EnoxSoftware.OpenCVForUnity"],
     "includePlatforms": ["Editor"],
     "autoReferenced": true
 }

@@ -21,20 +21,30 @@ namespace FishTank.EditorTools
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             RenderSettings.skybox = null;
             RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.35f, 0.35f, 0.38f);
+            RenderSettings.ambientLight = Ambient;
+            CreateWorld(FishTankRig.CreateRig());
+            EditorSceneManager.SaveScene(scene, ScenePath);
+        }
 
+        public static readonly Color Ambient = new Color(0.35f, 0.35f, 0.38f);
+
+        /// <summary>Light and tunnel below one root object.</summary>
+        public static GameObject CreateWorld(OffAxisCamera rig)
+        {
+            var root = new GameObject("Tunnel World");
             var light = new GameObject("Directional Light").AddComponent<Light>();
             light.type = LightType.Directional;
             light.intensity = 0.8f;
             light.transform.rotation = Quaternion.Euler(40f, 30f, 0f);
+            light.transform.SetParent(root.transform, false);
 
-            OffAxisCamera rig = FishTankRig.CreateRig();
             var builder = new GameObject("TunnelScene").AddComponent<TunnelSceneBuilder>();
+            builder.transform.SetParent(root.transform, false);
             builder.config = rig.config;
             builder.unlitMaterial = SceneMaterials.Get("Unlit", "Unlit/Color");
             builder.litMaterial = SceneMaterials.Get("Lit", "Standard");
             builder.textMaterial = SceneMaterials.Get("Text3D", "FishTank/Text3D");
-            EditorSceneManager.SaveScene(scene, ScenePath);
+            return root;
         }
     }
 

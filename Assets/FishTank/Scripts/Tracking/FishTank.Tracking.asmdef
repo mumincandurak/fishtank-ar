@@ -1,0 +1,6 @@
+{
+    "name": "FishTank.Tracking",
+    "rootNamespace": "FishTank",
+    "references": ["FishTank", "EnoxSoftware.OpenCVForUnity", "Unity.InputSystem"],
+    "autoReferenced": true
+}

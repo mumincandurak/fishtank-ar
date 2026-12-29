@@ -1,0 +1,131 @@
+using System.Diagnostics;
+using OpenCVForUnity.CoreModule;
+using OpenCVForUnity.ImgprocModule;
+using UnityEngine;
+
+namespace FishTank
+{
+    /// <summary>
+    /// Stage B on every camera frame: markers, pose, eye e = −Rᵀt, Kalman filter. Gives the filtered eye to the
+    /// off-axis camera and the pose of the same frame to the compositor.
+    /// </summary>
+    [DefaultExecutionOrder(10)] // before everything that needs the eye
+    public class ScreenTracker : MonoBehaviour, IEyeProvider
+    {
+        public ScreenConfig config;
+        public TextAsset calibrationXml;
+        public FrameSource source;
+        public Compositor compositor;
+
+        [Header("Filter")]
+        public bool filterEye = true;
+        [Tooltip("Acceleration of a steady / a moving hand, mm/s²: smaller = calmer, larger = faster.")]
+        public float calmAccel = 60f, agileAccel = 4000f;
+        [Tooltip("Noise of the measured eye at 400 mm distance (x, y, z in mm); grows with the distance.")]
+        public Vector3 measurementSigmaMm = new Vector3(0.6f, 0.6f, 0.4f);
+        [Tooltip("The last pose is kept this long when the markers are lost.")]
+        public float holdSec = 0.15f;
+        [Tooltip("Poses with a larger reprojection error are ignored, px.")]
+        public float maxRmsPx = 4f;
+
+        readonly EyeKalmanFilter _filter = new EyeKalmanFilter();
+        readonly ScreenEdgeDetector _edges = new ScreenEdgeDetector();
+        MarkerPoseSolver _solver;
+        Mat _gray;
+        double _lastPose = -10;
+        bool _hasEye;
+
+        public CameraCalibration Calibration { get; private set; }
+        public CameraPose? Pose { get; private set; }
+        public Vector3 RawEye { get; private set; }
+        public Vector3 FilteredEye { get; private set; }
+        public int MarkerCount { get; private set; }
+        public double RmsPx => _solver.RmsPx;
+        public float ProcessMs { get; private set; }
+        public int FrameIndex { get; private set; }
+        /// <summary>Mean distance between projected and detected screen corners in the last frame, px (NaN: not found).</summary>
+        public float CornerErrorPx { get; private set; } = float.NaN;
+        public bool measureCorners = true;
+        public string Problem { get; private set; } = "";
+
+        void Awake()
+        {
+            Calibration = CameraCalibration.Parse(calibrationXml.text);
+            _solver = new MarkerPoseSolver(Calibration);
+            _gray = new Mat();
+        }
+
+        void OnDestroy()
+        {
+            _solver?.Dispose();
+            _gray?.Dispose();
+        }
+
+        /// <summary>Changes the camera while running.</summary>
+        public void Use(FrameSource next)
+        {
+            if (source != null) source.enabled = false;
+            source = next;
+            source.enabled = true;
+            _filter.Reset();
+            _hasEye = false;
+            Pose = null;
+        }
+
+        void LateUpdate()
+        {
+            if (source == null || !source.isActiveAndEnabled || !source.TryGetFrame(out Mat rgba, out Texture video, out double time)) return;
+            FrameIndex++;
+            Problem = rgba.cols() == Calibration.width && rgba.rows() == Calibration.height ? "" :
+                $"camera image is {rgba.cols()}x{rgba.rows()}, calibration needs {Calibration.width}x{Calibration.height}";
+            if (Problem != "") return;
+
+            var clock = Stopwatch.StartNew();
+            Imgproc.cvtColor(rgba, _gray, Imgproc.COLOR_RGBA2GRAY);
+            Track(time);
+            ProcessMs = Mathf.Lerp(ProcessMs, (float)clock.Elapsed.TotalMilliseconds, ProcessMs == 0f ? 1f : 0.1f);
+
+            CornerErrorPx = float.NaN;
+            if (measureCorners && Pose is CameraPose pose && _lastPose == time && _edges.TryDetect(_gray, pose, Calibration, config, out Vector2[] seen))
+            {
+                CornerErrorPx = 0f;
+                Vector3[] corners = config.CornersW();
+                for (int i = 0; i < 4; i++)
+                {
+                    pose.TryProject(corners[i], Calibration, out Vector2 p);
+                    CornerErrorPx += Vector2.Distance(p, seen[i]) / 4f;
+                }
+            }
+            compositor.Show(video, Calibration, Pose);
+        }
+
+        void Track(double time)
+        {
+            MarkerCount = _solver.Detect(_gray);
+            Vector3? previous = _filter.IsRunning && time - _filter.LastTime < 0.5 ? _filter.PredictPosition(time) : (Vector3?)null;
+            if (_solver.TrySolve(config, previous, out CameraPose pose) && _solver.RmsPx <= maxRmsPx)
+            {
+                Pose = pose;
+                RawEye = pose.EyeW;
+                _lastPose = time;
+                _filter.calmAccel = calmAccel;
+                _filter.agileAccel = agileAccel;
+                _filter.Update(RawEye, measurementSigmaMm * Mathf.Max(0.5f, RawEye.magnitude / 400f), time);
+                FilteredEye = _filter.Position;
+                _hasEye = true;
+            }
+            else if (time - _lastPose <= holdSec) FilteredEye = _filter.PredictPosition(time);
+            else
+            {
+                Pose = null;
+                _hasEye = false;
+            }
+        }
+
+        public bool TryGetEye(out Vector3 eyeW_mm)
+        {
+            eyeW_mm = filterEye ? FilteredEye : RawEye;
+            return isActiveAndEnabled && _hasEye;
+        }
+    }
+}

@@ -37,6 +37,9 @@ crashlytics-build.properties
 /Assets/StreamingAssets/OpenCVForUnityExamples/
 /Assets/StreamingAssets/OpenCVForUnityExamples.meta
 
+# Measurements of single runs
+/Recordings/
+
 # Python
 .venv/
 __pycache__/

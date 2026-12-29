@@ -19,8 +19,8 @@ MonoBehaviour:
   rtWidthPx: 1920
   markerSizeMm: 40
   markerCentersWMm:
-  - {x: 0, y: 0}
-  - {x: 0, y: 0}
-  - {x: 0, y: 0}
-  - {x: 0, y: 0}
+  - {x: -207, y: 112}
+  - {x: 207, y: 112}
+  - {x: 207, y: -112}
+  - {x: -207, y: -112}
   markerPlaneOffsetMm: 0
