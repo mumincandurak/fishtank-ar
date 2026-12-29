@@ -1,0 +1,6 @@
+{
+    "name": "FishTank",
+    "rootNamespace": "FishTank",
+    "references": ["Unity.InputSystem", "UnityEngine.UI"],
+    "autoReferenced": true
+}

@@ -1,0 +1,2281 @@
+{
+ "comment": "Placed by eye after looking at aerial and ground photos; accurate to a few metres. Metres; x along the railway, y = distance from it (negative = campus side). Boxes are [x0, y0, x1, y1].",
+ "courts": [
+  [
+   -327,
+   -274,
+   -299,
+   -264
+  ],
+  [
+   -327,
+   -302,
+   -299,
+   -294
+  ],
+  [
+   43,
+   -322,
+   61,
+   -305
+  ]
+ ],
+ "details": [
+  {
+   "kind": "plaza",
+   "points": [
+    -43,
+    -200,
+    -25,
+    -200,
+    -25,
+    -211,
+    -5,
+    -211,
+    -5,
+    -176,
+    -43,
+    -180
+   ]
+  },
+  {
+   "kind": "sand",
+   "points": [
+    -17,
+    -166,
+    -6,
+    -166,
+    -6,
+    -127,
+    -17,
+    -127
+   ]
+  },
+  {
+   "kind": "sand",
+   "points": [
+    -17,
+    -121,
+    -6,
+    -121,
+    -6,
+    -88,
+    -17,
+    -88
+   ]
+  },
+  {
+   "kind": "brick",
+   "points": [
+    -284,
+    -139,
+    -263,
+    -139,
+    -263,
+    -92,
+    -284,
+    -92
+   ]
+  },
+  {
+   "kind": "brick",
+   "points": [
+    -285,
+    -296,
+    -264,
+    -296,
+    -264,
+    -258,
+    -285,
+    -258
+   ]
+  },
+  {
+   "kind": "paving",
+   "points": [
+    224,
+    -115,
+    240,
+    -115,
+    240,
+    -85,
+    241,
+    -73,
+    190,
+    -73,
+    190,
+    -102,
+    224,
+    -102
+   ]
+  },
+  {
+   "kind": "skylight",
+   "points": [
+    -328,
+    -313,
+    -299,
+    -308
+   ]
+  },
+  {
+   "kind": "skylight",
+   "points": [
+    -318,
+    -103,
+    -300,
+    -94
+   ]
+  },
+  {
+   "kind": "skylight",
+   "points": [
+    257,
+    -212,
+    288,
+    -200
+   ]
+  },
+  {
+   "kind": "skylight",
+   "points": [
+    -71,
+    -218,
+    -59,
+    -212
+   ]
+  },
+  {
+   "kind": "pyramid",
+   "points": [
+    -47,
+    -227,
+    -34,
+    -214
+   ]
+  },
+  {
+   "kind": "gazebo",
+   "points": [
+    -37,
+    -207
+   ]
+  },
+  {
+   "kind": "gazebo",
+   "points": [
+    -12,
+    -216
+   ]
+  },
+  {
+   "kind": "gazebo",
+   "points": [
+    -291,
+    -196
+   ]
+  },
+  {
+   "kind": "table",
+   "points": [
+    -39,
+    -183,
+    -34,
+    -183,
+    -39,
+    -188,
+    -34,
+    -188,
+    -39,
+    -193,
+    -34,
+    -193,
+    -28,
+    -184
+   ]
+  },
+  {
+   "kind": "skylight",
+   "points": [
+    256,
+    -258,
+    289,
+    -246
+   ]
+  },
+  {
+   "kind": "skylight",
+   "points": [
+    57,
+    -331,
+    63,
+    -301
+   ]
+  },
+  {
+   "kind": "skylight",
+   "points": [
+    -44,
+    -253,
+    -38,
+    -237
+   ]
+  },
+  {
+   "kind": "skylight",
+   "points": [
+    254,
+    -332,
+    261,
+    -323
+   ]
+  },
+  {
+   "kind": "skylight",
+   "points": [
+    254,
+    -363,
+    261,
+    -353
+   ]
+  },
+  {
+   "kind": "skylight",
+   "points": [
+    267,
+    -347,
+    276,
+    -340
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    29,
+    -301,
+    41,
+    -293
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    57,
+    -300,
+    69,
+    -293
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    29,
+    -337,
+    41,
+    -330
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    57,
+    -337,
+    67,
+    -331
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    31,
+    -322,
+    36,
+    -309
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    -331,
+    -265,
+    -324,
+    -261
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    -296,
+    -265,
+    -292,
+    -259
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    -331,
+    -291,
+    -324,
+    -286
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    -296,
+    -291,
+    -292,
+    -285
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    -329,
+    -108,
+    -321,
+    -95
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    -298,
+    -108,
+    -290,
+    -95
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    -329,
+    -134,
+    -319,
+    -126
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    -297,
+    -134,
+    -290,
+    -125
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    -43,
+    -297,
+    -31,
+    -292
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    -38,
+    -321,
+    -31,
+    -313
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    249,
+    -247,
+    255,
+    -237
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    292,
+    -247,
+    298,
+    -237
+   ]
+  },
+  {
+   "kind": "terrace",
+   "points": [
+    4.5,
+    -270,
+    19,
+    -270,
+    19,
+    -219,
+    41,
+    -219,
+    41,
+    -211,
+    4.5,
+    -211
+   ]
+  },
+  {
+   "kind": "nosolar",
+   "points": [
+    320,
+    -80,
+    480,
+    -80,
+    480,
+    -3,
+    320,
+    -3
+   ]
+  },
+  {
+   "kind": "solar",
+   "points": [
+    95,
+    25,
+    240,
+    25,
+    240,
+    97,
+    95,
+    97
+   ]
+  },
+  {
+   "kind": "solar",
+   "points": [
+    325,
+    80,
+    363,
+    80,
+    363,
+    160,
+    325,
+    160
+   ]
+  },
+  {
+   "kind": "solar",
+   "points": [
+    -360,
+    245,
+    -303,
+    245,
+    -303,
+    303,
+    -360,
+    303
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    274,
+    -99,
+    280,
+    -89
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    274,
+    -113.2,
+    280,
+    -106
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    193,
+    -144,
+    200,
+    -137
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    210.5,
+    -143,
+    217,
+    -135
+   ]
+  },
+  {
+   "kind": "skylight",
+   "points": [
+    272,
+    -105.3,
+    285,
+    -99.5
+   ]
+  },
+  {
+   "kind": "skylight",
+   "points": [
+    202.5,
+    -145,
+    208.5,
+    -132
+   ]
+  },
+  {
+   "kind": "hvac",
+   "points": [
+    249,
+    -104.3
+   ]
+  },
+  {
+   "kind": "hvac",
+   "points": [
+    260,
+    -102.3
+   ]
+  },
+  {
+   "kind": "hvac",
+   "points": [
+    262,
+    -108
+   ]
+  },
+  {
+   "kind": "hvac",
+   "points": [
+    291,
+    -107
+   ]
+  },
+  {
+   "kind": "hvac",
+   "points": [
+    294,
+    -101
+   ]
+  },
+  {
+   "kind": "hvac",
+   "points": [
+    203.5,
+    -115.5
+   ]
+  },
+  {
+   "kind": "hvac",
+   "points": [
+    204.8,
+    -122
+   ]
+  },
+  {
+   "kind": "hvac",
+   "points": [
+    203,
+    -127
+   ]
+  },
+  {
+   "kind": "hvac",
+   "points": [
+    201,
+    -151
+   ]
+  },
+  {
+   "kind": "hvac",
+   "points": [
+    206,
+    -156
+   ]
+  },
+  {
+   "kind": "hvac",
+   "points": [
+    207,
+    -111
+   ]
+  },
+  {
+   "kind": "terrace",
+   "points": [
+    349,
+    -280,
+    441,
+    -280,
+    441,
+    -84,
+    349,
+    -84
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    365,
+    -132,
+    391,
+    -132,
+    391,
+    -117,
+    365,
+    -117
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    397,
+    -182,
+    436,
+    -182,
+    436,
+    -172,
+    397,
+    -172
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    397,
+    -194,
+    436,
+    -194,
+    436,
+    -185,
+    397,
+    -185
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    366,
+    -252,
+    394,
+    -252,
+    394,
+    -240,
+    366,
+    -240
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    399,
+    -123,
+    413,
+    -123,
+    413,
+    -115,
+    399,
+    -115
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    399,
+    -137,
+    413,
+    -137,
+    413,
+    -126,
+    399,
+    -126
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    399,
+    -151,
+    413,
+    -151,
+    413,
+    -140,
+    399,
+    -140
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    399,
+    -165,
+    413,
+    -165,
+    413,
+    -154,
+    399,
+    -154
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    400,
+    -207,
+    415,
+    -207,
+    415,
+    -198,
+    400,
+    -198
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    400,
+    -220,
+    415,
+    -220,
+    415,
+    -210,
+    400,
+    -210
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    400,
+    -233,
+    415,
+    -233,
+    415,
+    -223,
+    400,
+    -223
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    398,
+    -249,
+    415,
+    -249,
+    415,
+    -236,
+    398,
+    -236
+   ]
+  },
+  {
+   "kind": "kiosk",
+   "points": [
+    371,
+    -125
+   ]
+  },
+  {
+   "kind": "kiosk",
+   "points": [
+    384,
+    -125
+   ]
+  },
+  {
+   "kind": "kiosk",
+   "points": [
+    402,
+    -177
+   ]
+  },
+  {
+   "kind": "kiosk",
+   "points": [
+    411,
+    -177
+   ]
+  },
+  {
+   "kind": "kiosk",
+   "points": [
+    402,
+    -189.5
+   ]
+  },
+  {
+   "kind": "kiosk",
+   "points": [
+    411,
+    -189.5
+   ]
+  },
+  {
+   "kind": "kiosk",
+   "points": [
+    380,
+    -246
+   ]
+  },
+  {
+   "kind": "kiosk",
+   "points": [
+    389,
+    -246
+   ]
+  },
+  {
+   "kind": "fence",
+   "points": [
+    349,
+    -137,
+    349,
+    -84,
+    441,
+    -84,
+    441,
+    -280,
+    349,
+    -280,
+    349,
+    -251
+   ]
+  },
+  {
+   "kind": "fence",
+   "points": [
+    349,
+    -237,
+    349,
+    -151
+   ]
+  },
+  {
+   "kind": "gatehouse",
+   "points": [
+    350,
+    -136,
+    356,
+    -136,
+    356,
+    -127,
+    350,
+    -127
+   ]
+  },
+  {
+   "kind": "gatehouse",
+   "points": [
+    350,
+    -250,
+    356,
+    -250,
+    356,
+    -241,
+    350,
+    -241
+   ]
+  },
+  {
+   "kind": "terrace",
+   "points": [
+    263,
+    -130,
+    275,
+    -130,
+    275,
+    -120,
+    263,
+    -120
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    263,
+    -120,
+    275,
+    -120,
+    275,
+    -117,
+    263,
+    -117
+   ]
+  },
+  {
+   "kind": "soil",
+   "points": [
+    279,
+    -130,
+    298,
+    -130,
+    298,
+    -119,
+    279,
+    -119
+   ]
+  },
+  {
+   "kind": "avenue",
+   "points": [
+    -424,
+    -365,
+    -412,
+    -365,
+    -412,
+    -66,
+    -424,
+    -66
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    -410.5,
+    -108.1,
+    -396,
+    -108.1,
+    -396,
+    -97.9,
+    -410.5,
+    -97.9
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    -410.5,
+    -136.1,
+    -396,
+    -136.1,
+    -396,
+    -109.9,
+    -410.5,
+    -109.9
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    -410.5,
+    -166.1,
+    -396,
+    -166.1,
+    -396,
+    -137.9,
+    -410.5,
+    -137.9
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    -410.5,
+    -200.1,
+    -396,
+    -200.1,
+    -396,
+    -167.9,
+    -410.5,
+    -167.9
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    -410.5,
+    -225.1,
+    -396,
+    -225.1,
+    -396,
+    -201.9,
+    -410.5,
+    -201.9
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    -410.5,
+    -255.1,
+    -396,
+    -255.1,
+    -396,
+    -226.9,
+    -410.5,
+    -226.9
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    -410.5,
+    -285.1,
+    -396,
+    -285.1,
+    -396,
+    -256.9,
+    -410.5,
+    -256.9
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    -410.5,
+    -315.1,
+    -396,
+    -315.1,
+    -396,
+    -286.9,
+    -410.5,
+    -286.9
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    -410.5,
+    -346.1,
+    -396,
+    -346.1,
+    -396,
+    -316.9,
+    -410.5,
+    -316.9
+   ]
+  },
+  {
+   "kind": "garden",
+   "points": [
+    -410.5,
+    -361.1,
+    -396,
+    -361.1,
+    -396,
+    -347.9,
+    -410.5,
+    -347.9
+   ]
+  },
+  {
+   "kind": "sand",
+   "points": [
+    -381.5,
+    -365,
+    -365,
+    -365,
+    -365,
+    -95,
+    -381.5,
+    -95
+   ]
+  },
+  {
+   "kind": "brick",
+   "points": [
+    -462,
+    -63,
+    -442,
+    -63,
+    -442,
+    -39,
+    -462,
+    -39
+   ]
+  },
+  {
+   "kind": "carrow",
+   "points": [
+    -459,
+    -183,
+    -459,
+    -201
+   ]
+  },
+  {
+   "kind": "carrow",
+   "points": [
+    -459,
+    -141,
+    -459,
+    -155
+   ]
+  },
+  {
+   "kind": "carrow",
+   "points": [
+    -460,
+    -279,
+    -460,
+    -293
+   ]
+  },
+  {
+   "kind": "carrow",
+   "points": [
+    -379,
+    -97,
+    -379,
+    -185
+   ]
+  },
+  {
+   "kind": "carrow",
+   "points": [
+    -379,
+    -225,
+    -379,
+    -275
+   ]
+  },
+  {
+   "kind": "carrow",
+   "points": [
+    -442,
+    -63,
+    -442,
+    -45
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -601,
+    -64.435,
+    -538,
+    -49
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -601,
+    -72.435,
+    -538,
+    -57
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -601,
+    -79.435,
+    -538,
+    -64
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -601,
+    -88.435,
+    -538,
+    -73
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -532,
+    -63.25,
+    -482,
+    -51
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -532,
+    -71.25,
+    -482,
+    -59
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -601,
+    -122.435,
+    -538,
+    -107
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -601,
+    -130.435,
+    -538,
+    -115
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -601,
+    -138.435,
+    -538,
+    -123
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -601,
+    -145.435,
+    -538,
+    -130
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -601,
+    -153.435,
+    -538,
+    -138
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -601,
+    -161.435,
+    -538,
+    -146
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -601,
+    -168.435,
+    -538,
+    -153
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -532,
+    -107.25,
+    -482,
+    -95
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -532,
+    -115.25,
+    -482,
+    -103
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -532,
+    -123.25,
+    -482,
+    -111
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -532,
+    -131.25,
+    -482,
+    -119
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -532,
+    -139.25,
+    -482,
+    -127
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -532,
+    -147.25,
+    -482,
+    -135
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -532,
+    -154.25,
+    -482,
+    -142
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -532,
+    -161.25,
+    -482,
+    -149
+   ]
+  },
+  {
+   "kind": "solarfield",
+   "points": [
+    -603,
+    -101,
+    -477,
+    -84.5
+   ]
+  },
+  {
+   "kind": "skylight",
+   "points": [
+    149,
+    56,
+    157,
+    74
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    123,
+    80,
+    129,
+    83
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    176,
+    80,
+    182,
+    83
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    136,
+    57,
+    144,
+    65
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    160,
+    57,
+    168,
+    65
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    -135,
+    640,
+    -131,
+    644
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    -116,
+    642,
+    -111,
+    646
+   ]
+  },
+  {
+   "kind": "roofbox",
+   "points": [
+    -142,
+    630,
+    -138,
+    635
+   ]
+  },
+  {
+   "kind": "terrace",
+   "points": [
+    37,
+    369,
+    73,
+    369,
+    73,
+    383,
+    37,
+    383
+   ]
+  },
+  {
+   "kind": "terrace",
+   "points": [
+    -500,
+    167,
+    -457,
+    167,
+    -457,
+    183,
+    -500,
+    183
+   ]
+  },
+  {
+   "kind": "brick",
+   "points": [
+    -155,
+    567,
+    -67,
+    567,
+    -67,
+    590,
+    -155,
+    590
+   ]
+  },
+  {
+   "kind": "brick",
+   "points": [
+    -155,
+    662,
+    -67,
+    662,
+    -67,
+    681,
+    -155,
+    681
+   ]
+  },
+  {
+   "kind": "brick",
+   "points": [
+    -168,
+    915,
+    -155,
+    907,
+    -131,
+    915,
+    -117,
+    933,
+    -157,
+    957,
+    -168,
+    959
+   ]
+  },
+  {
+   "kind": "paving",
+   "points": [
+    297,
+    199,
+    355,
+    199,
+    355,
+    266,
+    297,
+    266
+   ]
+  },
+  {
+   "kind": "paving",
+   "points": [
+    -466,
+    23,
+    -428,
+    53,
+    -445,
+    72,
+    -482,
+    42
+   ]
+  }
+ ],
+ "styles": [
+  {
+   "at": [
+    50,
+    -315
+   ],
+   "style": "biology",
+   "height": 12,
+   "name": "Moleküler Biyoloji ve Genetik"
+  },
+  {
+   "at": [
+    -30,
+    -315
+   ],
+   "style": "chemeng",
+   "height": 9
+  },
+  {
+   "at": [
+    -313,
+    -278
+   ],
+   "style": "electronics"
+  },
+  {
+   "at": [
+    -59,
+    -231
+   ],
+   "style": "library"
+  },
+  {
+   "at": [
+    205,
+    -133
+   ],
+   "style": "survey",
+   "roof": "cream",
+   "height": 12
+  },
+  {
+   "at": [
+    272,
+    -101
+   ],
+   "style": "survey",
+   "roof": "cream",
+   "height": 12
+  },
+  {
+   "at": [
+    258,
+    -343
+   ],
+   "style": "earthsci",
+   "height": 9
+  },
+  {
+   "at": [
+    -158,
+    -339
+   ],
+   "style": "shed",
+   "roof": "shed",
+   "height": 3.5
+  },
+  {
+   "at": [
+    76,
+    -361
+   ],
+   "style": "research",
+   "roof": "dark",
+   "height": 6
+  },
+  {
+   "at": [
+    133,
+    -216
+   ],
+   "style": "",
+   "roof": "white",
+   "height": 3.5
+  },
+  {
+   "at": [
+    133,
+    -231
+   ],
+   "style": "",
+   "roof": "bluegrey",
+   "height": 3.5
+  },
+  {
+   "at": [
+    242,
+    -431
+   ],
+   "style": "dorm",
+   "roof": "white",
+   "height": 4
+  },
+  {
+   "at": [
+    -241,
+    -506
+   ],
+   "style": "stand",
+   "roof": "metal",
+   "height": 6,
+   "name": "Tribün"
+  },
+  {
+   "at": [
+    -54,
+    -500
+   ],
+   "style": "sports",
+   "roof": "salmon",
+   "height": 8,
+   "name": "Kapalı Spor Salonu"
+  },
+  {
+   "at": [
+    401,
+    -128
+   ],
+   "style": "dormwing",
+   "roof": "white",
+   "height": 13
+  },
+  {
+   "at": [
+    408,
+    -236
+   ],
+   "style": "dormwing",
+   "roof": "white",
+   "height": 13
+  },
+  {
+   "at": [
+    381,
+    -215
+   ],
+   "style": "dormsocial",
+   "roof": "white",
+   "height": 8
+  },
+  {
+   "at": [
+    380,
+    -155
+   ],
+   "style": "dormsocial",
+   "roof": "white",
+   "height": 8
+  },
+  {
+   "at": [
+    29,
+    -250
+   ],
+   "style": "market",
+   "roof": "white",
+   "height": 5.5
+  },
+  {
+   "at": [
+    29,
+    -230
+   ],
+   "style": "cafe",
+   "roof": "white",
+   "height": 5.5
+  },
+  {
+   "at": [
+    272,
+    -228
+   ],
+   "style": "chemistry",
+   "height": 12,
+   "name": "Kimya ve Çevre Mühendisliği"
+  },
+  {
+   "at": [
+    -309,
+    -114
+   ],
+   "style": "computer"
+  },
+  {
+   "at": [
+    -42,
+    -129
+   ],
+   "style": "amphi",
+   "roof": "earth",
+   "height": 6
+  },
+  {
+   "at": [
+    -122,
+    -341
+   ],
+   "style": "aerospace",
+   "roof": "slate",
+   "height": 12
+  },
+  {
+   "at": [
+    -194,
+    -301
+   ],
+   "style": "aerospace",
+   "roof": "slate",
+   "height": 12
+  },
+  {
+   "at": [
+    285,
+    -146
+   ],
+   "style": "greenhouse",
+   "roof": "glass",
+   "height": 3.6,
+   "name": "Sera"
+  },
+  {
+   "at": [
+    -437.7,
+    -117.3
+   ],
+   "style": "cabin",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -437.9,
+    -130.3
+   ],
+   "style": "cabin",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -437.7,
+    -142.9
+   ],
+   "style": "cabin",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -437.7,
+    -155.7
+   ],
+   "style": "cabin",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -438.3,
+    -168.0
+   ],
+   "style": "cabin",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -438.2,
+    -181.0
+   ],
+   "style": "cabin",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -438.4,
+    -193.7
+   ],
+   "style": "cabin",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -438.7,
+    -206.0
+   ],
+   "style": "cabin",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -438.4,
+    -218.7
+   ],
+   "style": "cabin",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -438.5,
+    -231.4
+   ],
+   "style": "cabin",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -439.1,
+    -345.5
+   ],
+   "style": "cabin",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -439.0,
+    -332.9
+   ],
+   "style": "cabin",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -439.3,
+    -320.1
+   ],
+   "style": "cabin",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -439.0,
+    -307.8
+   ],
+   "style": "cabin",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -438.9,
+    -295.1
+   ],
+   "style": "cabin",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -438.4,
+    -269.8
+   ],
+   "style": "cabin",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -438.4,
+    -257.1
+   ],
+   "style": "cabin",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -438.5,
+    -244.5
+   ],
+   "style": "cabin",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -438.9,
+    -282.2
+   ],
+   "style": "cabin",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -439.2,
+    -358.1
+   ],
+   "style": "cabin",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -437.6,
+    -100.7
+   ],
+   "style": "pavilion",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -437.6,
+    -89.9
+   ],
+   "style": "pavilion",
+   "height": 3,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -416,
+    -60
+   ],
+   "style": "techtower",
+   "height": 7,
+   "name": "GTÜ Teknopark"
+  },
+  {
+   "at": [
+    -433,
+    -54
+   ],
+   "style": "techhall",
+   "height": 5,
+   "name": "Teknopark hangar"
+  },
+  {
+   "at": [
+    -380,
+    -75
+   ],
+   "style": "techrow",
+   "height": 4,
+   "name": "Teknopark"
+  },
+  {
+   "at": [
+    -306,
+    323
+   ],
+   "style": "rectorate",
+   "height": 7.5
+  },
+  {
+   "at": [
+    -303,
+    206
+   ],
+   "style": "studentaffairs",
+   "height": 4.2
+  },
+  {
+   "at": [
+    92,
+    401
+   ],
+   "style": "languages",
+   "height": 7.5
+  },
+  {
+   "at": [
+    260,
+    159
+   ],
+   "style": "education",
+   "height": 7,
+   "name": "Sürekli Eğitim Merkezi"
+  },
+  {
+   "at": [
+    -112,
+    626
+   ],
+   "style": "congress",
+   "roof": "congress",
+   "height": 13
+  },
+  {
+   "at": [
+    -455,
+    47
+   ],
+   "style": "mosque",
+   "height": 6.5
+  },
+  {
+   "at": [
+    -479,
+    205
+   ],
+   "style": "canteen",
+   "height": 5
+  },
+  {
+   "at": [
+    154,
+    71
+   ],
+   "style": "business",
+   "height": 14
+  },
+  {
+   "at": [
+    50,
+    395
+   ],
+   "style": "kelebek",
+   "height": 5
+  },
+  {
+   "at": [
+    389,
+    179
+   ],
+   "style": "gate",
+   "height": 4.5
+  },
+  {
+   "at": [
+    119,
+    294
+   ],
+   "style": "architecture",
+   "height": 10.5
+  },
+  {
+   "at": [
+    57,
+    308
+   ],
+   "style": "eighties",
+   "height": 7
+  },
+  {
+   "at": [
+    46,
+    235
+   ],
+   "style": "eighties",
+   "height": 4
+  },
+  {
+   "at": [
+    50,
+    271
+   ],
+   "style": "eighties",
+   "height": 7
+  },
+  {
+   "at": [
+    43,
+    100
+   ],
+   "style": "eighties",
+   "height": 4
+  },
+  {
+   "at": [
+    81,
+    152
+   ],
+   "style": "eighties",
+   "height": 4
+  },
+  {
+   "at": [
+    34,
+    160
+   ],
+   "style": "eighties",
+   "height": 4
+  },
+  {
+   "at": [
+    97,
+    267
+   ],
+   "style": "eighties",
+   "height": 7
+  },
+  {
+   "at": [
+    82,
+    187
+   ],
+   "style": "eighties",
+   "height": 7
+  },
+  {
+   "at": [
+    38,
+    195
+   ],
+   "style": "eighties",
+   "height": 7
+  },
+  {
+   "at": [
+    -148.3,
+    927.2
+   ],
+   "style": "brickgate",
+   "height": 8
+  }
+ ],
+ "buildings": [
+  {
+   "name": "Kapalı Yüzme Havuzu",
+   "style": "sports",
+   "roof": "salmon",
+   "height": 8,
+   "box": [
+    27,
+    -520,
+    73,
+    -476
+   ]
+  },
+  {
+   "name": "KYK Nilüfer Hatun Kız Yurdu",
+   "style": "dormhall",
+   "roof": "white",
+   "height": 9,
+   "box": [
+    367,
+    -196,
+    394,
+    -173
+   ]
+  },
+  {
+   "name": "Merkezi Amfi kanadı",
+   "style": "amphiwing",
+   "roof": "white",
+   "height": 4.5,
+   "box": [
+    -97,
+    -169.5,
+    -43,
+    -158
+   ]
+  },
+  {
+   "name": "Teknopark",
+   "style": "techrow",
+   "roof": "dark",
+   "height": 4.2,
+   "box": [
+    -394,
+    -211,
+    -383,
+    -97
+   ]
+  },
+  {
+   "name": "Teknopark",
+   "style": "techrow",
+   "roof": "dark",
+   "height": 4.2,
+   "box": [
+    -394,
+    -270.5,
+    -383,
+    -214
+   ]
+  },
+  {
+   "name": "Teknopark",
+   "style": "techrow",
+   "roof": "dark",
+   "height": 4.2,
+   "box": [
+    -394,
+    -301,
+    -383,
+    -274
+   ]
+  },
+  {
+   "name": "Teknopark",
+   "style": "techrow",
+   "roof": "dark",
+   "height": 4.2,
+   "box": [
+    -394,
+    -331,
+    -383,
+    -304
+   ]
+  },
+  {
+   "name": "Teknopark",
+   "style": "techrow",
+   "roof": "dark",
+   "height": 4.2,
+   "box": [
+    -394,
+    -361,
+    -383,
+    -334
+   ]
+  },
+  {
+   "name": "Teknopark",
+   "style": "techrow",
+   "roof": "dark",
+   "height": 3,
+   "box": [
+    -466,
+    -122,
+    -461,
+    -109
+   ]
+  },
+  {
+   "name": "Teknopark",
+   "style": "techrow",
+   "roof": "dark",
+   "height": 3,
+   "box": [
+    -466,
+    -137,
+    -461,
+    -124
+   ]
+  },
+  {
+   "name": "Teknopark",
+   "style": "techrow",
+   "roof": "dark",
+   "height": 3,
+   "box": [
+    -466,
+    -179,
+    -461,
+    -167
+   ]
+  },
+  {
+   "name": "Yemekhane ek bina",
+   "style": "tilehouse",
+   "roof": "tile",
+   "height": 4,
+   "box": [
+    -484,
+    211,
+    -462,
+    222
+   ]
+  }
+ ]
+}

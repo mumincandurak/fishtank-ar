@@ -1,0 +1,7 @@
+{
+    "name": "FishTank.Editor",
+    "rootNamespace": "FishTank.EditorTools",
+    "references": ["FishTank"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

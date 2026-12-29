@@ -1,0 +1,45 @@
+# Unity generated
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/ProjectSettings/BurstAotSettings_*.json
+sysinfo.txt
+crashlytics-build.properties
+
+# IDE
+*.csproj
+*.sln
+*.slnx
+*.user
+*.userprefs
+*.pidb
+*.pdb
+*.mdb
+.vs/
+.vscode/
+.idea/
+
+# Builds
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# OpenCV for Unity (Asset Store license: no redistribution; import it yourself)
+/Assets/OpenCVForUnity/
+/Assets/OpenCVForUnity.meta
+/Assets/StreamingAssets/OpenCVForUnityExamples/
+/Assets/StreamingAssets/OpenCVForUnityExamples.meta
+
+# Python
+.venv/
+__pycache__/
+
+# macOS
+.DS_Store

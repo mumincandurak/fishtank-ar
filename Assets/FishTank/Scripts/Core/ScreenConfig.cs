@@ -1,0 +1,41 @@
+using UnityEngine;
+
+namespace FishTank
+{
+    /// <summary>Physical window (monitor) model. All lengths are millimetres.</summary>
+    [CreateAssetMenu(menuName = "FishTank/Screen Config", fileName = "ScreenConfig")]
+    public class ScreenConfig : ScriptableObject
+    {
+        [Header("Visible screen area (placeholder: 15.6\" 16:9, measure the real one)")]
+        [Min(1f)] public float screenWidthMm = 344f;
+        [Min(1f)] public float screenHeightMm = 194f;
+
+        [Header("Virtual camera")]
+        [Min(0.1f)] public float nearMm = 10f;
+        [Min(1f)] public float farMm = 20000f;
+
+        [Header("Render texture (height follows the screen aspect)")]
+        [Min(16)] public int rtWidthPx = 1920;
+
+        [Header("Markers (stage B, not measured yet)")]
+        public float markerSizeMm = 40f;
+        [Tooltip("Marker centres in W (x, y) for ID 0-3: top-left, top-right, bottom-right, bottom-left.")]
+        public Vector2[] markerCentersWMm = new Vector2[4];
+        [Tooltip("z_W of the marker plane; negative = below the screen surface.")]
+        public float markerPlaneOffsetMm = 0f;
+
+        public float Aspect => screenWidthMm / screenHeightMm;
+        public int RtHeightPx => Mathf.Max(1, Mathf.RoundToInt(rtWidthPx / Aspect));
+
+        /// <summary>Screen corners in W: top-left, top-right, bottom-right, bottom-left.</summary>
+        public Vector3[] CornersW()
+        {
+            float x = screenWidthMm / 2f, y = screenHeightMm / 2f;
+            return new[]
+            {
+                new Vector3(-x, y, 0f), new Vector3(x, y, 0f),
+                new Vector3(x, -y, 0f), new Vector3(-x, -y, 0f)
+            };
+        }
+    }
+}

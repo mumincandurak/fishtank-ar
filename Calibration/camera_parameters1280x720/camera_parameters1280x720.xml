@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<CameraParameters xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <CalibrationDate>12/22/2026 6:22:56 PM</CalibrationDate>
+  <FramesCount>16</FramesCount>
+  <ImageWidth>1280</ImageWidth>
+  <ImageHeight>720</ImageHeight>
+  <CalibrationFlags>131072</CalibrationFlags>
+  <CameraMatrix>
+    <double>1638.7934644622637</double>
+    <double>0</double>
+    <double>643.14358433654115</double>
+    <double>0</double>
+    <double>1634.0605957838825</double>
+    <double>338.58087127899336</double>
+    <double>0</double>
+    <double>0</double>
+    <double>1</double>
+  </CameraMatrix>
+  <DistortionCoefficients>
+    <double>-0.070131706916844824</double>
+    <double>0.78124125577300108</double>
+    <double>0.00084672804655661191</double>
+    <double>0.0004380458334184229</double>
+    <double>-1.2433309791834444</double>
+  </DistortionCoefficients>
+  <AvgReprojectionError>0.2870291261335628</AvgReprojectionError>
+</CameraParameters>
