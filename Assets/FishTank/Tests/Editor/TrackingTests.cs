@@ -70,6 +70,20 @@ namespace FishTank.Tests
             Assert.Less(CameraPose.AngleDeg(truth, pose), 0.01);
         }
 
+        [Test]
+        public void OneDisplacedCornerDoesNotMoveTheEye([ValueSource(nameof(Eyes))] Vector3 eye, [Values(2, 4)] int markers)
+        {
+            ScreenConfig config = Config();
+            CameraCalibration c = Calibration();
+            CameraPose truth = CameraPose.LookAt(eye, Vector3.zero, Vector3.up);
+            using var solver = new MarkerPoseSolver(c);
+            for (int id = 0; id < markers; id++)
+                solver.Markers[id] = config.MarkerCornersW(id).Select(p => { truth.TryProject(p, c, out Vector2 px); return px; }).ToArray();
+            solver.Markers[1][3] += new Vector2(5f, -4f);
+            Assert.IsTrue(solver.TrySolve(config, null, out CameraPose pose));
+            Assert.Less(Vector3.Distance(eye, pose.EyeW), 0.5f);
+        }
+
         /// <summary>The whole way: picture through the calibrated camera model, marker detection, pose, eye, screen corners.</summary>
         [Test]
         public void EyeIsRecoveredFromASimulatedPicture([ValueSource(nameof(Eyes))] Vector3 eye)
@@ -102,7 +116,7 @@ namespace FishTank.Tests
                 }
                 TestContext.WriteLine($"{seen} markers, rms {solver.RmsPx:F3} px, eye error {Vector3.Distance(eye, pose.EyeW):F2} mm, corner {worst:F2} px");
                 Assert.Less(solver.RmsPx, 0.5);
-                Assert.Less(Vector3.Distance(eye, pose.EyeW), seen == 4 ? 2f : 6f); // fewer markers: weaker geometry
+                Assert.Less(Vector3.Distance(eye, pose.EyeW), seen >= 3 ? 2f : 10f); // two markers on one side of the screen: weak geometry
                 Assert.Less(worst, 1f);
             }
             finally { camera.Cleanup(); Object.DestroyImmediate(go); }

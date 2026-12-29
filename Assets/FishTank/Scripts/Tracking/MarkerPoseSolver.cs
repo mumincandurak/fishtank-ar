@@ -69,8 +69,34 @@ namespace FishTank
                 world.AddRange(config.MarkerCornersW(id));
                 image.AddRange(c);
             }
-            if (world.Count == 0) return false;
+            if (world.Count == 0 || !Solve(world, image, previousEye, out pose, out double rms, out double ambiguity)) return false;
 
+            // A finger or a reflection on a marker can shift one corner by several pixels. If the error is large, leave out
+            // each corner in turn; the pose is taken if a single corner explains most of the error.
+            if (rms > CornerCheckPx && world.Count >= 8)
+            {
+                double all = rms;
+                for (int i = 0; i < world.Count; i++)
+                {
+                    var w = new List<Vector3>(world);
+                    var im = new List<Vector2>(image);
+                    w.RemoveAt(i);
+                    im.RemoveAt(i);
+                    if (Solve(w, im, previousEye, out CameraPose p, out double r, out double a) && r < rms && r < 0.5 * all)
+                        (pose, rms, ambiguity) = (p, r, a);
+                }
+            }
+            RmsPx = rms;
+            Ambiguity = ambiguity;
+            return true;
+        }
+
+        const double CornerCheckPx = 0.8;
+
+        bool Solve(List<Vector3> world, List<Vector2> image, Vector3? previousEye, out CameraPose pose, out double rms, out double ambiguity)
+        {
+            pose = default;
+            rms = ambiguity = double.PositiveInfinity;
             // IPPE needs the points in a plane z = 0, so the marker plane is moved there: X_M = X_W − (0, 0, h).
             float h = world.Average(p => p.z);
             using var flat = new MatOfPoint3f(world.Select(p => new Point3(p.x, p.y, 0)).ToArray());
@@ -96,13 +122,13 @@ namespace FishTank
                 if (found.Count == 0) return false;
                 found.Sort((a, b) => a.rms.CompareTo(b.rms));
                 int pick = 0;
-                Ambiguity = found.Count > 1 ? found[1].rms / Math.Max(found[0].rms, 1e-6) : double.PositiveInfinity;
+                ambiguity = found.Count > 1 ? found[1].rms / Math.Max(found[0].rms, 1e-6) : double.PositiveInfinity;
                 // Nearly equal errors: the image cannot decide, so stay with the solution near the last eye.
-                if (previousEye is Vector3 e && Ambiguity < 2.0 &&
+                if (previousEye is Vector3 e && ambiguity < 2.0 &&
                     Vector3.Distance(found[1].pose.EyeW, e) < Vector3.Distance(found[0].pose.EyeW, e)) pick = 1;
                 pose = found[pick].pose;
-                RmsPx = found[pick].rms;
-                return !double.IsNaN(RmsPx);
+                rms = found[pick].rms;
+                return !double.IsNaN(rms);
             }
             finally
             {

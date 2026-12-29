@@ -28,7 +28,8 @@ Bunlar **simüle kameranın** sonuçları, raporda gerçek ölçümlerin yerine 
 | Ölçü | Değer |
 |---|---|
 | Göz hatası, sabit bakış (0, −400, 620), 10 s | ort. 0,39 mm |
-| Göz hatası, yalnız 2 marker, eğik bakış | yaklaşık 4,5 mm |
+| Göz hatası, 3 marker, eğik bakış (−600, −150, 500) | ort. 1,1 mm |
+| Aynı bakış, aynı kenardaki yalnız 2 marker | ort. 6,3 mm |
 | Yeniden izdüşüm RMS | 0,29 px |
 | Ekran köşesi hatası (izdüşüm ↔ görüntüde bulunan) | 0,33 px |
 | Takip süresi | 2,9 ms / kare |
@@ -37,5 +38,7 @@ Bunlar **simüle kameranın** sonuçları, raporda gerçek ölçümlerin yerine 
 Gürültü %5'e çıkarılınca kareden kareye titreme 0,67 → 0,17 mm düştü. Toplam standart sapma çok az düştü (0,74 → 0,63 mm): deneme sürümünün gezen filigranı marker'ları sırayla kapatıyor, görünen marker sayısı değişince göz yavaşça kayıyor ve filtre bunu hareket sanıyor. El titremesi eklenince filtre biraz geriden geliyor (ortalama hata 0,82 → 1,22 mm). Rapor için ölçüm **J** tuşuyla, gerçek kamera sabitken yapılacak.
 
 ## Bilinen sınırlar
+- **Kare hızı:** telefon 29.12.2026 akşamı 1280x720'de 24 fps verdi (30 istenmişti); çizim aynı anda 170 fps üstündeydi. Ödev 30 fps istiyor. Işığı artırıp yeniden ölçülecek.
+- Bir marker'ın tek köşesi kapanırsa o köşe birkaç piksel kayabiliyor. Hata 0,8 pikseli geçince her köşe sırayla dışarıda bırakılıyor ve bozuk olan bulunuyor.
 - Uçtan uca gecikme henüz ölçülmedi (kameranın kendi gecikmesi yazılımdan görülmüyor; ekrandaki sayacı filme alarak ölçülecek).
 - Filigran marker'ı kapatınca o marker bulunamıyor. Kalan marker'larla devam ediliyor, ama hata büyüyor. Kesin çözüm paralı sürüm.

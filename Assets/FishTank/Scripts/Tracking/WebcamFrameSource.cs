@@ -19,7 +19,7 @@ namespace FishTank
         string _error = "";
 
         public override string Status => _error != "" ? "camera error: " + _error :
-            _helper == null || !_helper.IsInitialized ? "camera starting" : $"camera {_helper.Width}x{_helper.Height}";
+            _helper == null || !_helper.IsInitialized ? "camera starting" : !_helper.IsPlaying ? "camera not playing" : $"camera {_helper.Width}x{_helper.Height}";
 
         void OnEnable()
         {
@@ -28,6 +28,7 @@ namespace FishTank
             _helper.OutputColorFormat = SourceToMatColorFormat.RGBA;
             _helper.FlipHorizontal = _helper.FlipVertical = _helper.Rotate90Degree = false;
             _helper.OnErrorOccurred.AddListener(OnError);
+            _helper.OnInitialized.AddListener(OnReady);
             // Initialize copies these settings to the actual camera helper (values set there directly would be lost).
             var camera = _helper.PerKindSettings.WebCamTexture;
             camera.RequestedDeviceName = deviceName;
@@ -40,10 +41,17 @@ namespace FishTank
         void OnDisable()
         {
             _helper.OnErrorOccurred.RemoveListener(OnError);
+            _helper.OnInitialized.RemoveListener(OnReady);
             _helper.Release();
         }
 
         void OnDestroy() => Destroy(_texture);
+
+        /// <summary>Initialize only prepares the camera; the frames start with Play.</summary>
+        void OnReady()
+        {
+            if (!_helper.IsPlaying) _helper.Play();
+        }
 
         void OnError(SourceToMatErrorCode code, string message) => _error = code + " " + message;
 
