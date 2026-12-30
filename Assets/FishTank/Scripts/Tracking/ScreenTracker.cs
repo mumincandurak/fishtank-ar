@@ -64,6 +64,9 @@ namespace FishTank
             _gray?.Dispose();
         }
 
+        /// <summary>Mean grey value of the last camera picture, 0-255.</summary>
+        public double MeanBrightness() => _gray.empty() ? 0 : Core.mean(_gray).val[0];
+
         /// <summary>Changes the camera while running.</summary>
         public void Use(FrameSource next)
         {

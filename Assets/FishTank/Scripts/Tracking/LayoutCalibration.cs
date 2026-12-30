@@ -8,8 +8,9 @@ using UnityEngine.InputSystem;
 namespace FishTank
 {
     /// <summary>
-    /// L: collects views of the real setup from different directions and computes marker layout and screen size from
-    /// them (LayoutSolver). A view is taken by itself when the camera is held still at a new place.
+    /// Collects views of the real setup from different directions and computes marker layout and screen size from them
+    /// (LayoutSolver). A view is taken by itself when the camera is held still at a new place. Runs in the background
+    /// with the real camera until the layout has been measured; L starts it again.
     /// </summary>
     [DefaultExecutionOrder(190)]
     public class LayoutCalibration : MonoBehaviour
@@ -25,23 +26,26 @@ namespace FishTank
         readonly List<LayoutSolver.View> _views = new List<LayoutSolver.View>();
         Vector2[] _previous;
         int _lastFrame;
+        bool _done;
 
         public bool Collecting { get; private set; }
         public string Message { get; private set; } = "";
+        bool _startedByKey;
 
         void LateUpdate()
         {
             if (Keyboard.current != null && Keyboard.current.lKey.wasPressedThisFrame)
             {
-                Collecting = !Collecting;
+                Collecting = _startedByKey = !Collecting || !_startedByKey;
                 _views.Clear();
                 Message = "";
             }
+            if (!Collecting && !_done && !tracker.config.measured && tracker.source is WebcamFrameSource) Collecting = true;
             if (!Collecting || tracker.FrameIndex == _lastFrame) return;
             _lastFrame = tracker.FrameIndex;
 
             string hint = TryAdd();
-            Message = $"LAYOUT {_views.Count}/{viewsNeeded} views: {hint}   (L cancels)";
+            Message = _startedByKey ? $"LAYOUT {_views.Count}/{viewsNeeded} views: {hint}   (L cancels)" : $"measuring the layout in the background: {_views.Count}/{viewsNeeded}";
             if (_views.Count >= viewsNeeded) Finish();
         }
 
@@ -65,6 +69,7 @@ namespace FishTank
         void Finish()
         {
             Collecting = false;
+            _done = true;
             LayoutSolver.Result r = LayoutSolver.Solve(_views, tracker.config, tracker.Calibration);
             string folder = Path.Combine(Path.GetDirectoryName(Application.dataPath), "Recordings");
             Directory.CreateDirectory(folder);
@@ -81,7 +86,7 @@ namespace FishTank
                 UnityEditor.AssetDatabase.SaveAssetIfDirty(tracker.config);
 #endif
             }
-            Message = (good ? "LAYOUT SAVED: " : "LAYOUT NOT USED, please repeat: ") + numbers;
+            Message = (good ? "LAYOUT SAVED: " : "LAYOUT NOT USED: ") + numbers;
             Debug.Log(Message);
         }
     }

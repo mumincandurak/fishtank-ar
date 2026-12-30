@@ -103,8 +103,12 @@ namespace FishTank.Tests
                 CameraPose truth = CameraPose.LookAt(eye, Vector3.zero, Vector3.up);
                 using var gray = new Mat();
                 using var solver = new MarkerPoseSolver(c);
-                Imgproc.cvtColor(camera.Render(truth), gray, Imgproc.COLOR_RGBA2GRAY);
-                int seen = solver.Detect(gray);
+                int seen = 0;
+                for (int k = 0; k < 20 && seen < 2; k++) // the trial watermark moves and can hide a marker
+                {
+                    Imgproc.cvtColor(camera.Render(truth), gray, Imgproc.COLOR_RGBA2GRAY);
+                    seen = solver.Detect(gray);
+                }
                 Assert.GreaterOrEqual(seen, 2, "markers");
                 Assert.IsTrue(solver.TrySolve(config, null, out CameraPose pose));
                 Assert.IsTrue(new ScreenEdgeDetector().TryDetect(gray, pose, c, config, out Vector2[] corners), "screen corners");
@@ -115,8 +119,8 @@ namespace FishTank.Tests
                     worst = Mathf.Max(worst, Vector2.Distance(p, corners[i]));
                 }
                 TestContext.WriteLine($"{seen} markers, rms {solver.RmsPx:F3} px, eye error {Vector3.Distance(eye, pose.EyeW):F2} mm, corner {worst:F2} px");
-                Assert.Less(solver.RmsPx, 0.5);
-                Assert.Less(Vector3.Distance(eye, pose.EyeW), seen >= 3 ? 2f : 10f); // two markers on one side of the screen: weak geometry
+                Assert.Less(solver.RmsPx, 0.7);
+                Assert.Less(Vector3.Distance(eye, pose.EyeW), seen >= 3 ? 0.005f * eye.magnitude : 10f); // 0.5 % of the distance; two markers on one side of the screen: weak geometry
                 Assert.Less(worst, 1f);
             }
             finally { camera.Cleanup(); Object.DestroyImmediate(go); }
@@ -172,6 +176,55 @@ namespace FishTank.Tests
                 filter.Update(few ? b : a, new Vector3(1.4f, 1.4f, 0.9f) * (few ? 6f : 1f), i / 24.0);
                 Assert.That(filter.Position.x, Is.InRange(-345f, -135f), "frame " + i);
             }
+        }
+
+        /// <summary>
+        /// Photo of the real setup, reduced to the size of the video. With a large refinement window the corners next to
+        /// the dark bezel were wrong by 4 to 6 px; the simulation did not show that. Reference: the 4032 px original.
+        /// </summary>
+        [Test]
+        public void MarkerCornersNextToTheRealBezelStayExact()
+        {
+            Vector2[][] expected =
+            {
+                new[] { new Vector2(276.60f, 173.52f), new Vector2(363.51f, 180.60f), new Vector2(362.54f, 262.64f), new Vector2(276.23f, 256.74f) },
+                new[] { new Vector2(871.62f, 218.63f), new Vector2(938.51f, 223.29f), new Vector2(940.44f, 293.72f), new Vector2(872.88f, 290.71f) },
+                new[] { new Vector2(881.35f, 723.30f), new Vector2(951.88f, 719.58f), new Vector2(959.11f, 797.35f), new Vector2(888.33f, 802.40f) },
+                new[] { new Vector2(261.05f, 747.27f), new Vector2(352.03f, 743.63f), new Vector2(348.62f, 833.76f), new Vector2(255.22f, 839.73f) }
+            };
+            var photo = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            photo.LoadImage(System.IO.File.ReadAllBytes("Assets/FishTank/Tests/Editor/Data/real_setup.png"));
+            var rgba = new Texture2D(photo.width, photo.height, TextureFormat.RGBA32, false);
+            rgba.SetPixels32(photo.GetPixels32());
+            using var mat = new Mat(rgba.height, rgba.width, CvType.CV_8UC4);
+            using var gray = new Mat();
+            using var solver = new MarkerPoseSolver(Calibration());
+            OpenCVForUnity.UnityIntegration.OpenCVMatUnityUtils.Texture2DToMat(rgba, mat);
+            Imgproc.cvtColor(mat, gray, Imgproc.COLOR_RGBA2GRAY);
+            Assert.GreaterOrEqual(solver.Detect(gray), 3); // the trial watermark may hide one
+            // The watermark lands at a random place and may spoil a marker corner; the large window spoiled at least four.
+            int wrong = solver.Markers.Sum(m => Enumerable.Range(0, 4).Count(i => Vector2.Distance(expected[m.Key][i], m.Value[i]) > 1f));
+            Assert.LessOrEqual(wrong, 2);
+            Object.DestroyImmediate(photo);
+            Object.DestroyImmediate(rgba);
+        }
+
+        [Test]
+        public void FlashDelayIsFoundInTheBrightnessCurve()
+        {
+            const double delay = 0.14;
+            var samples = new System.Collections.Generic.List<(double, double)>();
+            double[] flashes = { 1.0, 3.4, 5.8 };
+            for (int i = 0; i < 180; i++)
+            {
+                double t = i / 24.0;
+                bool white = flashes.Any(f => t >= f + delay && t < f + delay + 1.2);
+                samples.Add((t, (white ? 170 : 40) + i % 3));
+            }
+            var found = FlashLatency.Delays(samples, flashes, 1.2);
+            Assert.AreEqual(3, found.Count);
+            foreach (double d in found) Assert.That(d, Is.InRange(delay, delay + 1 / 24.0 + 1e-6)); // up to one picture later
+            Assert.IsEmpty(FlashLatency.Delays(samples.Select(s => (s.Item1, 40.0)).ToList(), flashes, 1.2));
         }
 
         static Vector3 Noise(System.Random rng, float sigma)

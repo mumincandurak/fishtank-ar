@@ -56,7 +56,7 @@ namespace FishTank.EditorTools
             recorder.tracker = tracker;
 
             var hud = rig.GetComponent<FishTankHud>();
-            hud.sceneKeys = "\nV camera/simulation, M world, C compositing, K filter, J measure, L layout, P butterfly";
+            hud.sceneKeys = "\nV camera/simulation, M world, C compositing, K filter, J measure, L layout, N latency, P butterfly";
             var controls = tracker.gameObject.AddComponent<MainControls>();
             controls.tracker = tracker;
             controls.compositor = composite;
@@ -66,6 +66,8 @@ namespace FishTank.EditorTools
             controls.simulation = simulation;
             controls.layout = tracker.gameObject.AddComponent<LayoutCalibration>();
             controls.layout.tracker = tracker;
+            controls.latency = tracker.gameObject.AddComponent<LatencyMeter>();
+            controls.latency.tracker = tracker;
 
             var worlds = new GameObject("Worlds").AddComponent<WorldSwitcher>();
             worlds.windowCamera = window.GetComponent<Camera>();
@@ -74,6 +76,12 @@ namespace FishTank.EditorTools
                 new WorldSwitcher.World { name = "Campus", root = CampusSceneCreator.CreateWorld(window), ambient = CampusSceneCreator.Ambient, background = CampusSceneCreator.Background },
                 new WorldSwitcher.World { name = "Tunnel", root = TunnelSceneCreator.CreateWorld(window), ambient = TunnelSceneCreator.Ambient, background = window.GetComponent<Camera>().backgroundColor }
             };
+            // The phone sees the window from about 70 cm and from the front: nearer ground, smaller scale, campus centre
+            // in that direction. (CampusWorld.unity keeps the close-up view.)
+            var campus = worlds.GetComponentInChildren<CampusWorldBuilder>(true) ?? worlds.worlds[0].root.GetComponentInChildren<CampusWorldBuilder>(true);
+            campus.groundZMm = 480f;
+            campus.metersToMm = 0.85f;
+            campus.mapShiftMm = new Vector2(0f, 255f);
             foreach (WorldSwitcher.World w in worlds.worlds) w.root.transform.SetParent(worlds.transform, false);
             RenderSettings.ambientLight = CampusSceneCreator.Ambient;
             AssetDatabase.SaveAssets();

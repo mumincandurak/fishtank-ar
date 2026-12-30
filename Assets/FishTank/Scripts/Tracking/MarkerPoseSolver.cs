@@ -34,9 +34,10 @@ namespace FishTank
             _dist = new MatOfDouble(calibration.dist);
             var p = new DetectorParameters();
             p.set_cornerRefinementMethod(Objdetect.CORNER_REFINE_SUBPIX);
-            // Search window: half a marker cell, at most 8 px (best corner accuracy in the simulation).
-            p.set_cornerRefinementWinSize(8);
-            p.set_relativeCornerRefinmentWinSize(0.5f);
+            // Search window: 0.3 marker cells, at most 5 px. With a larger one the corners next to the dark bezel are
+            // pulled to it by several pixels (measured on a photo of the real setup).
+            p.set_cornerRefinementWinSize(5);
+            p.set_relativeCornerRefinmentWinSize(0.3f);
             p.set_cornerRefinementMaxIterations(50);
             p.set_cornerRefinementMinAccuracy(0.01);
             _detector = new ArucoDetector(Objdetect.getPredefinedDictionary(Objdetect.DICT_4X4_50), p);

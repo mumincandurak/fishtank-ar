@@ -27,6 +27,8 @@ namespace FishTank
         public float groundZMm = 700f;
         public float metersToMm = 1.54f;
         public float heightExaggeration = 2f;
+        [Tooltip("Moves the map behind the window, so that the campus centre lies in the usual direction of view.")]
+        public Vector2 mapShiftMm;
         public float groundSizeMm = 16000f;
         [Tooltip("Windows, roof units and dense woods are only built this close to the centre.")]
         public float detailRadiusM = 900f;
@@ -72,6 +74,7 @@ namespace FishTank
             BuildParkedCars();
             BuildRailway();
             BuildTraffic();
+            foreach (Transform part in transform) part.localPosition += (Vector3)mapShiftMm; // map only, not walls and sky
             BuildHoleWalls();
             BuildWallLogos();
             BuildSky();

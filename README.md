@@ -48,10 +48,11 @@ On macOS start Unity from a terminal, otherwise it may not get the camera permis
 | C | compositing on / off |
 | K | Kalman filter on / off |
 | J | 10 s measurement, written to `Recordings/` (hold the camera still for the jitter values) |
-| L | measure the marker layout and the screen with the camera: show a bright picture on the monitor and hold the camera still at 20 different places; the result is saved in `ScreenConfig` |
+| L | measure the marker layout and the screen again: show a bright picture on the monitor and hold the camera still at 20 different places; the result is saved in `ScreenConfig`. Until this has succeeded once it also runs in the background |
+| N | measure the latency: point the phone at the computer screen, which flashes for 30 s |
 | P | call the butterfly |
 | WASD or arrows, Q/E, R, T | simulated camera: move, closer/farther, reset, tour |
-| H | hide the text |
+| H | short text / all values and keys / no text |
 
 *True fish-tank mode:* open a second Game view, set it to *Display 2* and put it full screen on the physical monitor.
 
