@@ -12,6 +12,7 @@ namespace FishTank
         public FishTankHud hud;
         public WebcamFrameSource webcam;
         public SimulatedFrameSource simulation;
+        public LayoutCalibration layout;
 
         void Start()
         {
@@ -36,7 +37,8 @@ namespace FishTank
             if (tracker.Pose != null) s += $"\nreprojection {tracker.RmsPx:F2} px   screen corners {tracker.CornerErrorPx:F2} px";
             if (tracker.source.TruePose is CameraPose t && tracker.Pose != null) s += $"   eye error {Vector3.Distance(tracker.FilteredEye, t.EyeW):F2} mm";
             if (!tracker.filterEye) s += "\nKALMAN FILTER OFF";
-            if (!tracker.config.measured) s += "\nscreen and marker sizes are placeholders (ScreenConfig)";
+            if (!tracker.config.measured) s += "\nscreen and marker sizes are estimates: press L to measure them";
+            if (layout.Message != "") s += "\n" + layout.Message;
             if (recorder.Summary != "") s += "\n" + recorder.Summary;
             return s;
         }

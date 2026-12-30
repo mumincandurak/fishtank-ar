@@ -17,6 +17,7 @@ Shader "Hidden/FishTank/SimulatedCamera"
             float4x4 _CameraToW; // rotation
             float4 _Eye, _ScreenSize; // screen: width height, w = show the window image
             float4 _MarkerAt[4]; // centre x y, height z, side
+            float4 _MarkerTurn[4]; // cos, sin of the marker angle
             float _Noise, _Seed;
 
             float Hash(float2 p) { p = frac(p * float2(123.34, 456.21) + _Seed); p += dot(p, p + 45.32); return frac(p.x * p.y); }
@@ -35,7 +36,8 @@ Shader "Hidden/FishTank/SimulatedCamera"
                 {
                     float3 m = _MarkerAt[i].xyz;
                     float side = _MarkerAt[i].w;
-                    float2 q = (_Eye.xy + d.xy * (m.z - _Eye.z) / d.z - m.xy) / side + 0.5;
+                    float2 e = _Eye.xy + d.xy * (m.z - _Eye.z) / d.z - m.xy, t = _MarkerTurn[i].xy;
+                    float2 q = float2(t.x * e.x + t.y * e.y, t.x * e.y - t.y * e.x) / side + 0.5;
                     if (all(q > -0.13 && q < 1.13)) c = 0.88;
                     if (all(q > 0 && q < 1)) c = lerp(0.05, 0.88, tex2Dlod(_Markers, float4((q.x + i) / 4, q.y, 0, 0)).r);
                 }

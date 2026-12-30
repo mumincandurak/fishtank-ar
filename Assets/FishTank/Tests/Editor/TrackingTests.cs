@@ -122,6 +122,58 @@ namespace FishTank.Tests
             finally { camera.Cleanup(); Object.DestroyImmediate(go); }
         }
 
+        [Test]
+        public void LayoutIsMeasuredFromSeveralViews()
+        {
+            CameraCalibration cam = Calibration();
+            ScreenConfig real = Config(), guess = Config();
+            real.screenWidthMm = 344.2f; real.screenHeightMm = 193.6f; real.markerPlaneOffsetMm = -4f;
+            real.markerCentersWMm = new[] { new Vector2(-151f, 125f), new Vector2(154f, 126f), new Vector2(152f, -141f), new Vector2(-152f, -142f) };
+            real.markerAnglesDeg = new[] { 0.5f, -0.3f, 2f, -0.6f };
+            guess.screenWidthMm = 340f; guess.screenHeightMm = 191f;
+            guess.markerCentersWMm = real.markerCentersWMm.Select((c, i) => c + new Vector2(i - 1.5f, 1.5f - i % 3)).ToArray();
+
+            var rng = new System.Random(5);
+            var views = new System.Collections.Generic.List<LayoutSolver.View>();
+            using var solver = new MarkerPoseSolver(cam);
+            for (int i = 0; i < 20; i++)
+            {
+                float around = i * 2.4f, tilt = Mathf.Lerp(0.1f, 0.85f, i / 19f), distance = 750f + 15f * (i % 7);
+                Vector3 eye = distance * new Vector3(Mathf.Sin(tilt) * Mathf.Cos(around), Mathf.Sin(tilt) * Mathf.Sin(around), Mathf.Cos(tilt));
+                CameraPose truth = CameraPose.LookAt(eye, Vector3.zero, Vector3.up);
+                Vector2 See(Vector3 p) { truth.TryProject(p, cam, out Vector2 px); return px + (Vector2)Noise(rng, 0.3f); }
+                for (int id = 0; id < 4; id++) solver.Markers[id] = real.MarkerCornersW(id).Select(See).ToArray();
+                Assert.IsTrue(solver.TrySolve(guess, null, out CameraPose pose));
+                views.Add(new LayoutSolver.View { pose = pose, pixels = Enumerable.Range(0, 4).SelectMany(id => solver.Markers[id]).Concat(real.CornersW().Select(See)).ToArray() });
+            }
+            LayoutSolver.Result r = LayoutSolver.Solve(views, guess, cam);
+            TestContext.WriteLine($"{r.width:F2} {r.height:F2} z {r.markerZ:F2} rms {r.markerRmsPx:F2} {r.screenRmsPx:F2}");
+            Assert.AreEqual(344.2, r.width, 0.5);
+            Assert.AreEqual(193.6, r.height, 0.5);
+            Assert.AreEqual(-4, r.markerZ, 0.8);
+            for (int i = 0; i < 4; i++)
+            {
+                Assert.AreEqual(real.markerCentersWMm[i].x, r.x[i], 0.5);
+                Assert.AreEqual(real.markerCentersWMm[i].y, r.y[i], 0.5);
+                Assert.AreEqual(real.markerAnglesDeg[i], r.angleDeg[i], 0.3);
+            }
+            Assert.Less(r.markerRmsPx, 0.6);
+        }
+
+        [Test]
+        public void KalmanFilterNeverOvershootsWhenTheMeasurementJumps()
+        {
+            // As recorded with the real camera: two markers disappear for some frames and the eye jumps by 200 mm.
+            var filter = new EyeKalmanFilter();
+            Vector3 a = new Vector3(-140f, -88f, 920f), b = new Vector3(-340f, -44f, 908f);
+            for (int i = 0; i < 200; i++)
+            {
+                bool few = i % 40 > 30;
+                filter.Update(few ? b : a, new Vector3(1.4f, 1.4f, 0.9f) * (few ? 6f : 1f), i / 24.0);
+                Assert.That(filter.Position.x, Is.InRange(-345f, -135f), "frame " + i);
+            }
+        }
+
         static Vector3 Noise(System.Random rng, float sigma)
         {
             float G() => sigma * Mathf.Sqrt(-2f * Mathf.Log(1f - (float)rng.NextDouble())) * Mathf.Cos(2f * Mathf.PI * (float)rng.NextDouble());

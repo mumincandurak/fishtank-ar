@@ -56,7 +56,7 @@ namespace FishTank.EditorTools
             recorder.tracker = tracker;
 
             var hud = rig.GetComponent<FishTankHud>();
-            hud.sceneKeys = "\nV camera/simulation, M world, C compositing, K filter, J measure, P butterfly";
+            hud.sceneKeys = "\nV camera/simulation, M world, C compositing, K filter, J measure, L layout, P butterfly";
             var controls = tracker.gameObject.AddComponent<MainControls>();
             controls.tracker = tracker;
             controls.compositor = composite;
@@ -64,6 +64,8 @@ namespace FishTank.EditorTools
             controls.hud = hud;
             controls.webcam = webcam;
             controls.simulation = simulation;
+            controls.layout = tracker.gameObject.AddComponent<LayoutCalibration>();
+            controls.layout.tracker = tracker;
 
             var worlds = new GameObject("Worlds").AddComponent<WorldSwitcher>();
             worlds.windowCamera = window.GetComponent<Camera>();

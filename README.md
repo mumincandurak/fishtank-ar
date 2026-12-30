@@ -48,6 +48,7 @@ On macOS start Unity from a terminal, otherwise it may not get the camera permis
 | C | compositing on / off |
 | K | Kalman filter on / off |
 | J | 10 s measurement, written to `Recordings/` (hold the camera still for the jitter values) |
+| L | measure the marker layout and the screen with the camera: show a bright picture on the monitor and hold the camera still at 20 different places; the result is saved in `ScreenConfig` |
 | P | call the butterfly |
 | WASD or arrows, Q/E, R, T | simulated camera: move, closer/farther, reset, tour |
 | H | hide the text |

@@ -90,9 +90,14 @@ namespace FishTank
             bool shown = shownOnScreen != null && shownOnScreen.Texture != null;
             _material.SetVector("_ScreenSize", new Vector4(config.screenWidthMm, config.screenHeightMm, 0f, shown ? 1f : 0f));
             if (shown) _material.SetTexture("_Screen", shownOnScreen.Texture);
-            var markers = new Vector4[4];
+            Vector4[] markers = new Vector4[4], turns = new Vector4[4];
             for (int i = 0; i < 4; i++)
+            {
                 markers[i] = new Vector4(config.markerCentersWMm[i].x, config.markerCentersWMm[i].y, config.markerPlaneOffsetMm, config.markerSizeMm);
+                float angle = (config.markerAnglesDeg[i] - 90f * config.markerQuarterTurns[i]) * Mathf.Deg2Rad;
+                turns[i] = new Vector4(Mathf.Cos(angle), Mathf.Sin(angle));
+            }
+            _material.SetVectorArray("_MarkerTurn", turns);
             _material.SetVectorArray("_MarkerAt", markers);
             _material.SetFloat("_Noise", noise);
             _material.SetFloat("_Seed", Random.value * 10f);

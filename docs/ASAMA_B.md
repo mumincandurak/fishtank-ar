@@ -37,6 +37,12 @@ Bunlar **simüle kameranın** sonuçları, raporda gerçek ölçümlerin yerine 
 
 Gürültü %5'e çıkarılınca kareden kareye titreme 0,67 → 0,17 mm düştü. Toplam standart sapma çok az düştü (0,74 → 0,63 mm): deneme sürümünün gezen filigranı marker'ları sırayla kapatıyor, görünen marker sayısı değişince göz yavaşça kayıyor ve filtre bunu hareket sanıyor. El titremesi eklenince filtre biraz geriden geliyor (ortalama hata 0,82 → 1,22 mm). Rapor için ölçüm **J** tuşuyla, gerçek kamera sabitken yapılacak.
 
+## Gerçek kurulum (30.12.2026)
+- Marker'lar ekranın üstünde ve altında, kısa kenarlarla hizalı. Cetvelle: yan kenarlardan 0 mm; görüntü ile siyah kare arası üstte sol 9, sağ 10, altta 26 ve 26 mm. Ekran 15,6 inç 16:9 varsayıldı (344,2 × 193,6 mm), görüntünün eni cetvelle doğrulanacak.
+- **L tuşu yerleşimi kamerayla ölçer** (`LayoutSolver`): 20 farklı bakıştaki marker ve ekran köşelerinden bütün kamera pozları, marker yerleri, açıları, marker düzleminin yüksekliği ve ekran boyu birlikte bulunur (bundle adjustment, Levenberg-Marquardt, Huber ağırlığı). Ölçeği marker kenarı (40 mm) verir. Simülasyonda ölçek %0,5 büyük çıktı; ölçek hatası izdüşümü bozmaz, yalnız uzaklıkları aynı oranda değiştirir.
+- İlk gerçek kayıt, yaklaşık ölçülerle: izdüşüm hatası 2,3–2,8 px, ekran köşesi 2,2–2,5 px. İki marker kaybolunca göz 200 mm sıçradı; bu yüzden L ile ölçüm ve filtrede hız sınırı eklendi.
+- **Gecikme:** okulun Wi-Fi ağında görüntü belirgin geç geliyordu, bilgisayar telefonun internet paylaşımına bağlanınca düzeldi. Demoda telefonun paylaşımı (veya kablo) kullanılacak.
+
 ## Bilinen sınırlar
 - **Kare hızı:** telefon 29.12.2026 akşamı 1280x720'de 24 fps verdi (30 istenmişti); çizim aynı anda 170 fps üstündeydi. Ödev 30 fps istiyor. Işığı artırıp yeniden ölçülecek.
 - Bir marker'ın tek köşesi kapanırsa o köşe birkaç piksel kayabiliyor. Hata 0,8 pikseli geçince her köşe sırayla dışarıda bırakılıyor ve bozuk olan bulunuyor.

@@ -20,6 +20,8 @@ namespace FishTank
 
         /// <summary>Detected corners (pixels) by marker ID.</summary>
         public Dictionary<int, Vector2[]> Markers { get; } = new Dictionary<int, Vector2[]>();
+        /// <summary>Number of markers that belong to the layout (ID 0-3).</summary>
+        public int UsedMarkers => Markers.Keys.Count(id => id < 4);
         /// <summary>RMS reprojection error of the marker corners, pixels.</summary>
         public double RmsPx { get; private set; }
         /// <summary>Error of the rejected second solution divided by the error of the chosen one.</summary>

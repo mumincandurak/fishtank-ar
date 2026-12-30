@@ -43,6 +43,9 @@ namespace FishTank
         public double RmsPx => _solver.RmsPx;
         public float ProcessMs { get; private set; }
         public int FrameIndex { get; private set; }
+        public System.Collections.Generic.Dictionary<int, Vector2[]> MarkerCorners => _solver.Markers;
+        /// <summary>Screen corners found in the last frame (valid when CornerErrorPx is a number).</summary>
+        public Vector2[] ScreenCornersPx { get; private set; }
         /// <summary>Mean distance between projected and detected screen corners in the last frame, px (NaN: not found).</summary>
         public float CornerErrorPx { get; private set; } = float.NaN;
         public bool measureCorners = true;
@@ -89,6 +92,7 @@ namespace FishTank
             if (measureCorners && Pose is CameraPose pose && _lastPose == time && _edges.TryDetect(_gray, pose, Calibration, config, out Vector2[] seen))
             {
                 CornerErrorPx = 0f;
+                ScreenCornersPx = seen;
                 Vector3[] corners = config.CornersW();
                 for (int i = 0; i < 4; i++)
                 {
@@ -99,9 +103,13 @@ namespace FishTank
             compositor.Show(video, Calibration, Pose);
         }
 
+        /// <summary>The geometry gets much weaker with fewer markers, so such measurements count less.</summary>
+        static float FewMarkers(int count) => count >= 4 ? 1f : count == 3 ? 2f : count == 2 ? 6f : 20f;
+
         void Track(double time)
         {
-            MarkerCount = _solver.Detect(_gray);
+            _solver.Detect(_gray);
+            MarkerCount = _solver.UsedMarkers;
             Vector3? previous = _filter.IsRunning && time - _filter.LastTime < 0.5 ? _filter.PredictPosition(time) : (Vector3?)null;
             if (_solver.TrySolve(config, previous, out CameraPose pose) && _solver.RmsPx <= maxRmsPx)
             {
@@ -110,7 +118,7 @@ namespace FishTank
                 _lastPose = time;
                 _filter.calmAccel = calmAccel;
                 _filter.agileAccel = agileAccel;
-                _filter.Update(RawEye, measurementSigmaMm * Mathf.Max(0.5f, RawEye.magnitude / 400f), time);
+                _filter.Update(RawEye, measurementSigmaMm * (Mathf.Max(0.5f, RawEye.magnitude / 400f) * FewMarkers(_solver.UsedMarkers)), time);
                 FilteredEye = _filter.Position;
                 _hasEye = true;
             }

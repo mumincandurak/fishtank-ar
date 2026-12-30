@@ -18,6 +18,8 @@ namespace FishTank
         public float gateSigma = 6f;
         /// <summary>After this many outliers in a row the camera really is somewhere else: restart there.</summary>
         public int maxOutliers = 4;
+        /// <summary>No hand is faster, mm/s. Larger steps are errors of the measurement and must not become velocity.</summary>
+        public float maxSpeed = 1500f;
 
         struct Axis { public double p, v, pp, pv, vv; }
 
@@ -41,6 +43,7 @@ namespace FishTank
             double dt = time - _time;
             if (!IsRunning || dt > 0.5 || dt < 0) { Start(z, sigma, time); return true; }
             _time = time;
+            Vector3 last = Position;
 
             // Predict: P' = F·P·Fᵀ + Q with Q = σa²·[dt⁴/4 dt³/2; dt³/2 dt²].
             for (int i = 0; i < 3; i++)
@@ -63,8 +66,10 @@ namespace FishTank
                 a.pv += q * dt * dt * dt / 2;
                 a.vv += q * dt * dt;
             }
-            if (worst > gateSigma * gateSigma)
+            if (worst > gateSigma * gateSigma || Vector3.Distance(z, last) > maxSpeed * (_outliers + 1) * dt + gateSigma * sigma.magnitude)
             {
+                // Stay where the eye was; the unknown grows with the time without a measurement.
+                for (int i = 0; i < 3; i++) { _a[i].p = last[i]; _a[i].v = 0; }
                 if (++_outliers >= maxOutliers) Start(z, sigma, time);
                 return false;
             }
@@ -98,7 +103,7 @@ namespace FishTank
 
         void Start(Vector3 z, Vector3 sigma, double time)
         {
-            for (int i = 0; i < 3; i++) _a[i] = new Axis { p = z[i], pp = sigma[i] * sigma[i], vv = 300.0 * 300.0 };
+            for (int i = 0; i < 3; i++) _a[i] = new Axis { p = z[i], pp = sigma[i] * sigma[i], vv = 100.0 * 100.0 };
             _time = time;
             _outliers = 0;
             IsRunning = true;
