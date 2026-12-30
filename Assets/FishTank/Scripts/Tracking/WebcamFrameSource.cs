@@ -1,3 +1,4 @@
+using System.Linq;
 using OpenCVForUnity.CoreModule;
 using OpenCVForUnity.Extensions.SourceToMat;
 using OpenCVForUnity.UnityIntegration;
@@ -26,7 +27,10 @@ namespace FishTank
             _error = "";
             _helper = GetComponent<MultiSourceToMatHelper>();
             _helper.OutputColorFormat = SourceToMatColorFormat.RGBA;
-            _helper.FlipHorizontal = _helper.FlipVertical = _helper.Rotate90Degree = false;
+            _helper.FlipVertical = _helper.Rotate90Degree = false;
+            // macOS sometimes reports the phone as a front camera, and the helper then mirrors the picture. A mirrored
+            // marker has no valid code and the calibration no longer fits, so the mirroring is undone.
+            _helper.FlipHorizontal = WebCamTexture.devices.Any(d => d.name == deviceName && d.isFrontFacing);
             _helper.OnErrorOccurred.AddListener(OnError);
             _helper.OnInitialized.AddListener(OnReady);
             // Initialize copies these settings to the actual camera helper (values set there directly would be lost).

@@ -23,6 +23,8 @@ namespace FishTank
         public Vector2[] markerCentersWMm = { new Vector2(-207f, 112f), new Vector2(207f, 112f), new Vector2(207f, -112f), new Vector2(-207f, -112f) };
         [Tooltip("How each marker was glued: quarter turns clockwise, seen from the front (0 = upright).")]
         public int[] markerQuarterTurns = new int[4];
+        [Tooltip("Small remaining rotation of each marker, degrees counter-clockwise seen from the front.")]
+        public float[] markerAnglesDeg = new float[4];
         [Tooltip("z_W of the marker plane; negative = below the screen surface.")]
         public float markerPlaneOffsetMm = 0f;
         [Tooltip("Set this after the real screen and markers were measured.")]
@@ -50,7 +52,8 @@ namespace FishTank
             var result = new Vector3[4];
             for (int i = 0; i < 4; i++)
             {
-                Vector2 c = markerCentersWMm[id] + upright[(i + markerQuarterTurns[id] % 4 + 4) % 4];
+                Vector2 corner = upright[(i + markerQuarterTurns[id] % 4 + 4) % 4];
+                Vector2 c = markerCentersWMm[id] + (Vector2)(Quaternion.Euler(0f, 0f, markerAnglesDeg[id]) * corner);
                 result[i] = new Vector3(c.x, c.y, markerPlaneOffsetMm);
             }
             return result;
