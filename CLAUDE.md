@@ -2,6 +2,8 @@
 
 Bu dosya Claude Code için kalıcı proje bağlamıdır. Her oturumda önce bunu oku.
 
+**Kullanıcı "nerede kalmıştık" derse:** `docs/NEREDE_KALDIK.md` dosyasını oku ve sıradaki adımları ona söyle. Adımlar bittikçe o dosyayı güncelle.
+
 ## Proje
 "Screen as a Window to a Virtual World" (fish-tank VR). Sabit bir monitör, sanal bir 3D dünyaya açılan pencere gibi davranır. Elde tutulan kamera (iPhone, Continuity Camera) göz rolündedir. Çıktı: kameranın videosu; monitör bölgesi, o kamera konumundan doğru geometriyle render edilmiş sanal dünya ile değiştirilir.
 Teslim: **8 Ocak 2027**. Ödev metni: `docs/CSE_462_562_Project.pdf` (varsa).
