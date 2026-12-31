@@ -17,6 +17,8 @@ namespace FishTank
 
         MultiSourceToMatHelper _helper;
         Texture2D _texture;
+        Mat _turned;
+        public override bool TurnsByItself => true;
         string _error = "";
 
         public override string Status => _error != "" ? "camera error: " + _error :
@@ -49,7 +51,11 @@ namespace FishTank
             _helper.Release();
         }
 
-        void OnDestroy() => Destroy(_texture);
+        void OnDestroy()
+        {
+            Destroy(_texture);
+            _turned?.Dispose();
+        }
 
         /// <summary>Initialize only prepares the camera; the frames start with Play.</summary>
         void OnReady()
@@ -64,6 +70,11 @@ namespace FishTank
             rgba = null; texture = _texture; timeSec = Time.realtimeSinceStartupAsDouble;
             if (!_helper.IsInitialized || !_helper.IsPlaying || !_helper.DidUpdateThisFrame) return false;
             rgba = _helper.FrameMat;
+            if (TurnedOver)
+            {
+                Core.flip(rgba, _turned ??= new Mat(), -1); // both axes = 180 degrees, not a mirror image
+                rgba = _turned;
+            }
             if (_texture == null || _texture.width != rgba.cols() || _texture.height != rgba.rows())
             {
                 Destroy(_texture);

@@ -93,9 +93,9 @@ namespace FishTank
             Vector4[] markers = new Vector4[4], turns = new Vector4[4];
             for (int i = 0; i < 4; i++)
             {
-                markers[i] = new Vector4(config.markerCentersWMm[i].x, config.markerCentersWMm[i].y, config.markerPlaneOffsetMm, config.markerSizeMm);
+                markers[i] = new Vector4(config.markerCentersWMm[i].x, config.markerCentersWMm[i].y, config.markerPlaneOffsetMm + config.markerTilts[i].z, config.markerSizeMm);
                 float angle = (config.markerAnglesDeg[i] - 90f * config.markerQuarterTurns[i]) * Mathf.Deg2Rad;
-                turns[i] = new Vector4(Mathf.Cos(angle), Mathf.Sin(angle));
+                turns[i] = new Vector4(Mathf.Cos(angle), Mathf.Sin(angle), config.markerTilts[i].x, config.markerTilts[i].y);
             }
             _material.SetVectorArray("_MarkerTurn", turns);
             _material.SetVectorArray("_MarkerAt", markers);

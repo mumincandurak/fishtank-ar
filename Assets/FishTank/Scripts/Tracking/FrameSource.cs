@@ -11,5 +11,9 @@ namespace FishTank
         /// <summary>Real pose, if the source knows it (simulation only).</summary>
         public virtual CameraPose? TruePose => null;
         public abstract string Status { get; }
+        /// <summary>Turn the picture by 180 degrees before it is used.</summary>
+        public bool TurnedOver { get; set; }
+        /// <summary>The device may turn its picture by itself (phone).</summary>
+        public virtual bool TurnsByItself => false;
     }
 }

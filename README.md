@@ -50,6 +50,7 @@ On macOS start Unity from a terminal, otherwise it may not get the camera permis
 | J | 10 s measurement, written to `Recordings/` (hold the camera still for the jitter values) |
 | L | measure the marker layout and the screen again: show a bright picture on the monitor and hold the camera still at 20 different places; the result is saved in `ScreenConfig`. Until this has succeeded once it also runs in the background |
 | N | measure the latency: point the phone at the computer screen, which flashes for 30 s |
+| O | turn the phone picture by 180 degrees (sudden turns by the phone are undone automatically; keep it in landscape) |
 | P | call the butterfly |
 | WASD or arrows, Q/E, R, T | simulated camera: move, closer/farther, reset, tour |
 | H | short text / all values and keys / no text |

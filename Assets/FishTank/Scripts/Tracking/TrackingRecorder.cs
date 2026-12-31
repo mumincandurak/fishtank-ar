@@ -38,7 +38,7 @@ namespace FishTank
 
         public void Begin()
         {
-            _csv = new StringBuilder("time_s,markers,rms_px,corner_px,process_ms,raw_x,raw_y,raw_z,filtered_x,filtered_y,filtered_z,true_x,true_y,true_z\n");
+            _csv = new StringBuilder("time_s,markers,rms_px,corner_px,process_ms,raw_x,raw_y,raw_z,filtered_x,filtered_y,filtered_z,true_x,true_y,true_z,pose\n");
             _raw = new JitterStats(); _filtered = new JitterStats();
             foreach (List<float> l in new[] { _rms, _corner, _ms, _truth }) l.Clear();
             _start = Time.realtimeSinceStartup;
@@ -56,11 +56,12 @@ namespace FishTank
             if (ok)
             {
                 _raw.Add(r); _filtered.Add(f);
-                _rms.Add((float)tracker.RmsPx); _ms.Add(tracker.ProcessMs);
+                if (tracker.PoseSolved) _rms.Add((float)tracker.RmsPx);
+                _ms.Add(tracker.ProcessMs);
                 if (!float.IsNaN(tracker.CornerErrorPx)) _corner.Add(tracker.CornerErrorPx);
                 if (!float.IsNaN(t.x)) _truth.Add(Vector3.Distance(f, t));
             }
-            _csv.AppendLine(string.Join(",", new[] { Time.realtimeSinceStartup - _start, ok ? tracker.MarkerCount : 0, (float)tracker.RmsPx, tracker.CornerErrorPx, tracker.ProcessMs, r.x, r.y, r.z, f.x, f.y, f.z, t.x, t.y, t.z }
+            _csv.AppendLine(string.Join(",", new[] { Time.realtimeSinceStartup - _start, tracker.MarkerCount, (float)tracker.RmsPx, tracker.CornerErrorPx, tracker.ProcessMs, r.x, r.y, r.z, f.x, f.y, f.z, t.x, t.y, t.z, tracker.PoseSolved ? 1f : ok ? 0.5f : 0f }
                 .Select(v => v.ToString("0.####", CultureInfo.InvariantCulture))));
         }
 

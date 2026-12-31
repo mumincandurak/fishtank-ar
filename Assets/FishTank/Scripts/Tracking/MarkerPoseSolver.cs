@@ -17,6 +17,8 @@ namespace FishTank
         readonly CameraCalibration _calibration;
         readonly List<Mat> _corners = new List<Mat>();
         readonly float[] _buffer = new float[8];
+        readonly MarkerEdgeRefiner _refiner = new MarkerEdgeRefiner();
+        byte[] _pixels = Array.Empty<byte>();
 
         /// <summary>Detected corners (pixels) by marker ID.</summary>
         public Dictionary<int, Vector2[]> Markers { get; } = new Dictionary<int, Vector2[]>();
@@ -49,13 +51,19 @@ namespace FishTank
             foreach (Mat m in _corners) m.Dispose();
             _corners.Clear();
             Markers.Clear();
+            // Copied before the detection: only the untouched picture is measured.
+            if (_pixels.Length != gray.cols() * gray.rows()) _pixels = new byte[gray.cols() * gray.rows()];
+            gray.get(0, 0, _pixels);
+            _refiner.SetImage(_pixels, gray.cols(), gray.rows());
             _detector.detectMarkers(gray, _corners, _ids);
             var ids = new int[_corners.Count];
             if (ids.Length > 0) _ids.get(0, 0, ids);
             for (int i = 0; i < ids.Length; i++)
             {
                 _corners[i].get(0, 0, _buffer);
-                Markers[ids[i]] = Enumerable.Range(0, 4).Select(c => new Vector2(_buffer[2 * c], _buffer[2 * c + 1])).ToArray();
+                Vector2[] found = Enumerable.Range(0, 4).Select(c => new Vector2(_buffer[2 * c], _buffer[2 * c + 1])).ToArray();
+                // A marker whose sides cannot be measured is left out: three exact markers are better than four with a wrong one.
+                if (_refiner.TryRefine(found, out Vector2[] exact)) Markers[ids[i]] = exact;
             }
             return Markers.Count;
         }
@@ -64,6 +72,7 @@ namespace FishTank
         public bool TrySolve(ScreenConfig config, Vector3? previousEye, out CameraPose pose)
         {
             pose = default;
+            RmsPx = double.PositiveInfinity;
             var world = new List<Vector3>();
             var image = new List<Vector2>();
             for (int id = 0; id < 4; id++)
@@ -118,9 +127,12 @@ namespace FishTank
                     for (int a = 0; a < 3; a++) p.t[a] -= p.r[3 * a + 2] * h;
                     tvecs[i].put(0, 0, p.t);
                     Geometry.solvePnPRefineLM(exact, pixels, _k, _dist, rvecs[i], tvecs[i]);
-                    p = ToPose(rvecs[i], tvecs[i]);
+                    // The refinement can diverge (seen with the real camera); then the closed-form solution is kept.
+                    CameraPose refined = ToPose(rvecs[i], tvecs[i]);
+                    double before = Rms(p, world, image), after = Rms(refined, world, image);
+                    if (after <= before) (p, before) = (refined, after);
                     // The eye must be in front of the screen.
-                    if (p.EyeW.z > 1f) found.Add((p, Rms(p, world, image)));
+                    if (p.EyeW.z > 1f && !double.IsInfinity(before) && !double.IsNaN(before)) found.Add((p, before));
                 }
                 if (found.Count == 0) return false;
                 found.Sort((a, b) => a.rms.CompareTo(b.rms));

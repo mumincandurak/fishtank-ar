@@ -30,6 +30,7 @@ namespace FishTank
 
         readonly EyeKalmanFilter _filter = new EyeKalmanFilter();
         readonly ScreenEdgeDetector _edges = new ScreenEdgeDetector();
+        readonly OrientationLock _orientation = new OrientationLock();
         MarkerPoseSolver _solver;
         Mat _gray;
         double _lastPose = -10;
@@ -40,6 +41,8 @@ namespace FishTank
         public Vector3 RawEye { get; private set; }
         public Vector3 FilteredEye { get; private set; }
         public int MarkerCount { get; private set; }
+        /// <summary>The last frame gave a pose of its own (false: lost, or the last pose is only held).</summary>
+        public bool PoseSolved { get; private set; }
         public double RmsPx => _solver.RmsPx;
         public float ProcessMs { get; private set; }
         public int FrameIndex { get; private set; }
@@ -67,6 +70,9 @@ namespace FishTank
         /// <summary>Mean grey value of the last camera picture, 0-255.</summary>
         public double MeanBrightness() => _gray.empty() ? 0 : Core.mean(_gray).val[0];
 
+        /// <summary>Stores the last camera picture (grey) for checks outside Unity.</summary>
+        public void SavePicture(string path) => OpenCVForUnity.ImgcodecsModule.Imgcodecs.imwrite(path, _gray);
+
         /// <summary>Changes the camera while running.</summary>
         public void Use(FrameSource next)
         {
@@ -74,6 +80,7 @@ namespace FishTank
             source = next;
             source.enabled = true;
             _filter.Reset();
+            _orientation.Pause();
             _hasEye = false;
             Pose = null;
         }
@@ -88,7 +95,7 @@ namespace FishTank
 
             var clock = Stopwatch.StartNew();
             Imgproc.cvtColor(rgba, _gray, Imgproc.COLOR_RGBA2GRAY);
-            Track(time);
+            bool usable = Track(time);
             ProcessMs = Mathf.Lerp(ProcessMs, (float)clock.Elapsed.TotalMilliseconds, ProcessMs == 0f ? 1f : 0.1f);
 
             CornerErrorPx = float.NaN;
@@ -103,18 +110,62 @@ namespace FishTank
                     CornerErrorPx += Vector2.Distance(p, seen[i]) / 4f;
                 }
             }
-            compositor.Show(video, Calibration, Pose);
+            if (usable) compositor.Show(video, Calibration, Pose); // else the last picture stays for one frame
+        }
+
+        /// <summary>For a start with the phone the wrong way round.</summary>
+        public void TurnOver()
+        {
+            _orientation.TurnOver();
+            ApplyOrientation();
+        }
+
+        void ApplyOrientation()
+        {
+            source.TurnedOver = source.TurnsByItself && _orientation.QuarterTurns == 2;
+            _filter.Reset();
+        }
+
+        /// <summary>Follows the direction of the markers. False: the phone has just turned its picture, so this one is skipped.</summary>
+        bool CheckOrientation(double time)
+        {
+            if (!source.TurnsByItself) return true;
+            Vector2 top = Vector2.zero;
+            for (int id = 0; id < 4; id++)
+                if (_solver.Markers.TryGetValue(id, out Vector2[] c)) top += OrientationLock.TopEdge(c, config.markerQuarterTurns[id]);
+            if (top.magnitude > 0.5f)
+            {
+                // Direction in the picture as the phone delivered it.
+                float angle = Mathf.Atan2(top.y, top.x) * Mathf.Rad2Deg + (source.TurnedOver ? 180f : 0f);
+                if (_orientation.Update(angle, time))
+                {
+                    ApplyOrientation();
+                    return false;
+                }
+            }
+            return true;
         }
 
         /// <summary>The geometry gets much weaker with fewer markers, so such measurements count less.</summary>
         static float FewMarkers(int count) => count >= 4 ? 1f : count == 3 ? 2f : count == 2 ? 6f : 20f;
 
-        void Track(double time)
+        bool Track(double time)
         {
             _solver.Detect(_gray);
             MarkerCount = _solver.UsedMarkers;
+            PoseSolved = false;
+            if (!CheckOrientation(time)) return false;
+            // An upright picture is a differently cropped part of the sensor: the calibration does not hold there.
+            if (source.TurnsByItself && _orientation.Portrait)
+            {
+                Problem = "the phone switched to portrait: hold it in landscape";
+                Pose = null;
+                _hasEye = false;
+                return true;
+            }
             Vector3? previous = _filter.IsRunning && time - _filter.LastTime < 0.5 ? _filter.PredictPosition(time) : (Vector3?)null;
-            if (_solver.TrySolve(config, previous, out CameraPose pose) && _solver.RmsPx <= maxRmsPx)
+            PoseSolved = _solver.TrySolve(config, previous, out CameraPose pose) && _solver.RmsPx <= maxRmsPx;
+            if (PoseSolved)
             {
                 Pose = pose;
                 RawEye = pose.EyeW;
@@ -131,6 +182,7 @@ namespace FishTank
                 Pose = null;
                 _hasEye = false;
             }
+            return true;
         }
 
         public bool TryGetEye(out Vector3 eyeW_mm)

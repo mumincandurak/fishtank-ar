@@ -12,20 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48d7df102a73f4c5b84385d695543f64, type: 3}
   m_Name: ScreenConfig
   m_EditorClassIdentifier: FishTank::FishTank.ScreenConfig
-  screenWidthMm: 350
-  screenHeightMm: 196.9
+  screenWidthMm: 350.22
+  screenHeightMm: 196.54
   nearMm: 10
   farMm: 20000
   rtWidthPx: 1920
   markerSizeMm: 40.5
+  markerPlaneOffsetMm: 4.14
   markerCentersWMm:
-  - {x: -155.1, y: 127.1}
-  - {x: 158.6, y: 127.8}
-  - {x: 158.2, y: -148.2}
-  - {x: -154.2, y: -147.3}
+  - {x: -155.19, y: 127.4}
+  - {x: 158.06, y: 127.72}
+  - {x: 158.32, y: -148.33}
+  - {x: -154.43, y: -148.17}
   markerAnglesDeg:
-  - 0
-  - 0.5
-  - 1.2
-  - -0.6
-  markerPlaneOffsetMm: 4.6
+  - 0.43
+  - 0.19
+  - 0.81
+  - -0.21
+  markerTilts:
+  - {x: -0.0408, y: 0.1638, z: -0.36}
+  - {x: 0.025, y: 0.0644, z: 1.47}
+  - {x: 0.0213, y: -0.0947, z: -1.32}
+  - {x: -0.0377, y: -0.2011, z: 0.2}
+  measured: 1

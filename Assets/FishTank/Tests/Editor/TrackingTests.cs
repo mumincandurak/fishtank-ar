@@ -60,6 +60,8 @@ namespace FishTank.Tests
             ScreenConfig config = Config();
             config.markerPlaneOffsetMm = markerHeight;
             config.markerQuarterTurns = new[] { 0, 1, 2, 3 };
+            config.markerTilts[0] = new Vector3(0.02f, 0.15f, 1f);
+            config.markerTilts[3] = new Vector3(0f, -0.2f, -1f);
             CameraCalibration c = Calibration();
             CameraPose truth = CameraPose.LookAt(eye, new Vector3(10f, -5f, 0f), Vector3.up);
             using var solver = new MarkerPoseSolver(c);
@@ -134,6 +136,7 @@ namespace FishTank.Tests
             real.screenWidthMm = 344.2f; real.screenHeightMm = 193.6f; real.markerPlaneOffsetMm = -4f;
             real.markerCentersWMm = new[] { new Vector2(-151f, 125f), new Vector2(154f, 126f), new Vector2(152f, -141f), new Vector2(-152f, -142f) };
             real.markerAnglesDeg = new[] { 0.5f, -0.3f, 2f, -0.6f };
+            real.markerTilts = new[] { new Vector3(0f, 0.15f, 1f), new Vector3(0.03f, 0.05f, 1f), new Vector3(0.02f, -0.1f, -1f), new Vector3(0f, -0.2f, -1f) };
             guess.screenWidthMm = 340f; guess.screenHeightMm = 191f;
             guess.markerCentersWMm = real.markerCentersWMm.Select((c, i) => c + new Vector2(i - 1.5f, 1.5f - i % 3)).ToArray();
 
@@ -159,7 +162,10 @@ namespace FishTank.Tests
             {
                 Assert.AreEqual(real.markerCentersWMm[i].x, r.x[i], 0.5);
                 Assert.AreEqual(real.markerCentersWMm[i].y, r.y[i], 0.5);
-                Assert.AreEqual(real.markerAnglesDeg[i], r.angleDeg[i], 0.3);
+                Assert.AreEqual(real.markerAnglesDeg[i], r.angleDeg[i], 0.4);
+                Assert.AreEqual(real.markerTilts[i].x, r.tilt[i].x, 0.04);
+                Assert.AreEqual(real.markerTilts[i].y, r.tilt[i].y, 0.04);
+                Assert.AreEqual(real.markerTilts[i].z, r.tilt[i].z, 0.8);
             }
             Assert.Less(r.markerRmsPx, 0.6);
         }
@@ -207,6 +213,59 @@ namespace FishTank.Tests
             Assert.LessOrEqual(wrong, 2);
             Object.DestroyImmediate(photo);
             Object.DestroyImmediate(rgba);
+        }
+
+        /// <summary>The detector sometimes joins a marker with the bezel; its side is then up to 5 mm too far out.</summary>
+        [Test]
+        public void SideJoinedWithTheBezelIsMovedBackToTheMarker([Values(0f, 4f, 7f)] float shiftPx)
+        {
+            var photo = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            photo.LoadImage(System.IO.File.ReadAllBytes("Assets/FishTank/Tests/Editor/Data/real_setup.png"));
+            Color32[] colors = photo.GetPixels32(); // rows from the bottom
+            int w = photo.width, h = photo.height;
+            var gray = new byte[w * h];
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    Color32 c = colors[(h - 1 - y) * w + x];
+                    gray[y * w + x] = (byte)(0.299f * c.r + 0.587f * c.g + 0.114f * c.b + 0.5f);
+                }
+            Object.DestroyImmediate(photo);
+            var refiner = new MarkerEdgeRefiner();
+            refiner.SetImage(gray, w, h);
+            Vector2[] exact = { new Vector2(276.60f, 173.52f), new Vector2(363.51f, 180.60f), new Vector2(362.54f, 262.64f), new Vector2(276.23f, 256.74f) };
+            Vector2[] detected = { exact[0], exact[1], exact[2] + new Vector2(0f, shiftPx), exact[3] + new Vector2(0f, 0.5f * shiftPx) };
+            Assert.IsTrue(refiner.TryRefine(detected, out Vector2[] corners));
+            for (int i = 0; i < 4; i++) Assert.Less(Vector2.Distance(exact[i], corners[i]), 0.8f, "corner " + i);
+        }
+
+        [Test]
+        public void OnlySuddenTurnsOfThePictureAreUndone()
+        {
+            var turn = new OrientationLock();
+            double t = 0;
+            for (int a = 0; a <= 400; a += 8) Assert.IsFalse(turn.Update(a, t += 1 / 24.0)); // a hand, 190 degrees per second
+            Assert.AreEqual(0, turn.QuarterTurns);
+            Assert.IsTrue(turn.Update(400 + 180 + 5, t += 0.1));
+            Assert.AreEqual(2, turn.QuarterTurns);
+            Assert.IsFalse(turn.Update(400 + 180 + 8, t += 1 / 24.0));
+            Assert.IsTrue(turn.Update(400 + 270, t += 1 / 24.0));
+            Assert.IsTrue(turn.Portrait);
+            Assert.IsTrue(turn.Update(400, t += 1 / 24.0));
+            Assert.AreEqual(0, turn.QuarterTurns);
+            Assert.IsFalse(turn.Update(200, t += 5)); // not seen for long: may be the hand
+        }
+
+        [Test]
+        public void MarkerDirectionDoesNotDependOnHowItWasGlued()
+        {
+            ScreenConfig config = Config();
+            config.markerQuarterTurns = new[] { 0, 1, 2, 3 };
+            for (int id = 0; id < 4; id++)
+            {
+                Vector2 top = OrientationLock.TopEdge(config.MarkerCornersW(id).Select(p => new Vector2(p.x, -p.y)).ToArray(), config.markerQuarterTurns[id]);
+                Assert.Less(Vector2.Distance(Vector2.right, top), 1e-4f, "marker " + id);
+            }
         }
 
         [Test]

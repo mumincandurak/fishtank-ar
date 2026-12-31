@@ -29,6 +29,7 @@ namespace FishTank
             if (kb == null) return;
             if (kb.vKey.wasPressedThisFrame) tracker.Use(tracker.source == webcam ? simulation : (FrameSource)webcam);
             if (kb.cKey.wasPressedThisFrame) compositor.blend = compositor.blend > 0f ? 0f : 1f;
+            if (kb.oKey.wasPressedThisFrame) tracker.TurnOver();
             if (kb.kKey.wasPressedThisFrame) tracker.filterEye = !tracker.filterEye;
         }
 

@@ -27,6 +27,8 @@ namespace FishTank
         public float[] markerAnglesDeg = new float[4];
         [Tooltip("z_W of the marker plane; negative = below the screen surface.")]
         public float markerPlaneOffsetMm = 0f;
+        [Tooltip("The base board is not flat. Per marker: slope of its height along x and y (mm per mm) and height of its centre above the marker plane (mm).")]
+        public Vector3[] markerTilts = new Vector3[4];
         [Tooltip("Set this after the real screen and markers were measured.")]
         public bool measured;
 
@@ -53,8 +55,12 @@ namespace FishTank
             for (int i = 0; i < 4; i++)
             {
                 Vector2 corner = upright[(i + markerQuarterTurns[id] % 4 + 4) % 4];
-                Vector2 c = markerCentersWMm[id] + (Vector2)(Quaternion.Euler(0f, 0f, markerAnglesDeg[id]) * corner);
-                result[i] = new Vector3(c.x, c.y, markerPlaneOffsetMm);
+                // On a slope s the marker keeps its size, so its shadow on the plane is shorter along s by 1/√(1+|s|²).
+                Vector2 d = Quaternion.Euler(0f, 0f, markerAnglesDeg[id]) * corner, slope = markerTilts[id];
+                float g = slope.sqrMagnitude, along = Vector2.Dot(slope, d), shorter = 1f / Mathf.Sqrt(1f + g);
+                if (g > 1e-12f) d += slope * (along * (shorter - 1f) / g);
+                Vector2 c = markerCentersWMm[id] + d;
+                result[i] = new Vector3(c.x, c.y, markerPlaneOffsetMm + markerTilts[id].z + along * shorter);
             }
             return result;
         }

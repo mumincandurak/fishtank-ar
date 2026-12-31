@@ -26,6 +26,7 @@ namespace FishTank
         readonly List<LayoutSolver.View> _views = new List<LayoutSolver.View>();
         Vector2[] _previous;
         int _lastFrame;
+        string _stamp;
         bool _done;
 
         public bool Collecting { get; private set; }
@@ -49,6 +50,8 @@ namespace FishTank
             if (_views.Count >= viewsNeeded) Finish();
         }
 
+        static string Folder => Path.Combine(Path.GetDirectoryName(Application.dataPath), "Recordings");
+
         string TryAdd()
         {
             if (tracker.MarkerCorners.Count(m => m.Key < 4) < 4 || !(tracker.Pose is CameraPose pose))
@@ -63,6 +66,10 @@ namespace FishTank
             if (_views.Any(v => Vector3.Distance(v.pose.EyeW, pose.EyeW) < minMoveMm)) return "move to another direction";
             if (before == null || before.Zip(markers, Vector2.Distance).Max() > maxMotionPx) return "hold still";
             _views.Add(new LayoutSolver.View { pixels = markers.Concat(tracker.ScreenCornersPx).ToArray(), pose = pose });
+            if (_views.Count == 1) _stamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+            string pictures = Path.Combine(Folder, "layout_" + _stamp);
+            Directory.CreateDirectory(pictures);
+            tracker.SavePicture(Path.Combine(pictures, $"{_views.Count:00}.png"));
             return "taken, move on";
         }
 
@@ -71,12 +78,11 @@ namespace FishTank
             Collecting = false;
             _done = true;
             LayoutSolver.Result r = LayoutSolver.Solve(_views, tracker.config, tracker.Calibration);
-            string folder = Path.Combine(Path.GetDirectoryName(Application.dataPath), "Recordings");
-            Directory.CreateDirectory(folder);
-            File.WriteAllText(Path.Combine(folder, "layout_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".json"), JsonUtility.ToJson(new Dump { views = _views }));
+            File.WriteAllText(Path.Combine(Folder, "layout_" + _stamp + ".json"), JsonUtility.ToJson(new Dump { views = _views }));
 
-            string numbers = $"screen {r.width:F1} x {r.height:F1} mm, marker plane {r.markerZ:F1} mm, error markers {r.markerRmsPx:F2} px, screen {r.screenRmsPx:F2} px";
-            bool good = r.markerRmsPx < 1.5 && r.screenRmsPx < 2.5 && Math.Abs(r.markerZ) < 40 && r.width > 100 && r.height > 50;
+            string numbers = $"screen {r.width:F1} x {r.height:F1} mm, marker plane {r.markerZ:F1} mm, error markers {r.markerRmsPx:F2} px, screen {r.screenMedianPx:F2} px";
+            // The median for the screen: a wrong corner in a few steep views is down-weighted by the solver and does no harm.
+            bool good = r.markerRmsPx < 1.5 && r.screenMedianPx < 1.5 && Math.Abs(r.markerZ) < 40 && r.width > 100 && r.height > 50;
             if (good)
             {
                 r.ApplyTo(tracker.config);
