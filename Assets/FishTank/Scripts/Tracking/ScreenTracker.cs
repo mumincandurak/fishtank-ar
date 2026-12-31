@@ -31,6 +31,10 @@ namespace FishTank
         readonly EyeKalmanFilter _filter = new EyeKalmanFilter();
         readonly ScreenEdgeDetector _edges = new ScreenEdgeDetector();
         readonly OrientationLock _orientation = new OrientationLock();
+        readonly CropDetector _crop = new CropDetector();
+        CameraCalibration[] _crops;
+        /// <summary>Scale of the picture against the calibration (CropDetector).</summary>
+        public float Crop => CropDetector.Scales[_crop.Current];
         MarkerPoseSolver _solver;
         Mat _gray;
         double _lastPose = -10;
@@ -57,6 +61,7 @@ namespace FishTank
         void Awake()
         {
             Calibration = CameraCalibration.Parse(calibrationXml.text);
+            _crops = System.Array.ConvertAll(CropDetector.Scales, s => Calibration.Scaled(s));
             _solver = new MarkerPoseSolver(Calibration);
             _gray = new Mat();
         }
@@ -81,6 +86,8 @@ namespace FishTank
             source.enabled = true;
             _filter.Reset();
             _orientation.Pause();
+            _crop.Reset();
+            UseCrop();
             _hasEye = false;
             Pose = null;
         }
@@ -120,10 +127,18 @@ namespace FishTank
             ApplyOrientation();
         }
 
+        void UseCrop()
+        {
+            Calibration = _crops[_crop.Current];
+            _solver.Use(Calibration);
+            _filter.Reset();
+        }
+
         void ApplyOrientation()
         {
-            source.TurnedOver = source.TurnsByItself && _orientation.QuarterTurns == 2;
+            source.TurnedOver = source.TurnsByItself && _orientation.TurnedOver;
             _filter.Reset();
+            _solver.ForgetOffsets();
         }
 
         /// <summary>Follows the direction of the markers. False: the phone has just turned its picture, so this one is skipped.</summary>
@@ -155,14 +170,7 @@ namespace FishTank
             MarkerCount = _solver.UsedMarkers;
             PoseSolved = false;
             if (!CheckOrientation(time)) return false;
-            // An upright picture is a differently cropped part of the sensor: the calibration does not hold there.
-            if (source.TurnsByItself && _orientation.Portrait)
-            {
-                Problem = "the phone switched to portrait: hold it in landscape";
-                Pose = null;
-                _hasEye = false;
-                return true;
-            }
+            if (source.TurnsByItself && MarkerCount >= 3 && _crop.Update(i => _solver.ErrorWith(_crops[i], config))) UseCrop();
             Vector3? previous = _filter.IsRunning && time - _filter.LastTime < 0.5 ? _filter.PredictPosition(time) : (Vector3?)null;
             PoseSolved = _solver.TrySolve(config, previous, out CameraPose pose) && _solver.RmsPx <= maxRmsPx;
             if (PoseSolved)

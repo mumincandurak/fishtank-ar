@@ -23,6 +23,7 @@ namespace FishTank
         readonly List<float> _rms = new List<float>(), _corner = new List<float>(), _ms = new List<float>(), _truth = new List<float>();
         float _start;
         int _lastFrame, _frames, _rendered;
+        string _name;
 
         public bool Recording => _csv != null;
         public string Summary { get; private set; } = "";
@@ -44,6 +45,10 @@ namespace FishTank
             _start = Time.realtimeSinceStartup;
             _lastFrame = tracker.FrameIndex;
             _frames = _rendered = 0;
+            string folder = Path.Combine(Path.GetDirectoryName(Application.dataPath), "Recordings");
+            Directory.CreateDirectory(folder);
+            _name = Path.Combine(folder, "tracking_" + System.DateTime.Now.ToString("yyyyMMdd_HHmmss"));
+            if (tracker.FrameIndex > 0) tracker.SavePicture(_name + ".png");
             Summary = "recording, keep the camera still";
         }
 
@@ -78,11 +83,9 @@ namespace FishTank
                 $"reprojection rms {Mean(_rms, "0.000")} px, screen corner error {Mean(_corner, "0.000")} px ({_corner.Count} frames)\n" +
                 $"tracking {Mean(_ms, "0.0")} ms per frame, camera {F(_frames / time, "0.0")} fps, rendering {F(_rendered / time, "0")} fps" +
                 (_truth.Count == 0 ? "" : $"\nmean eye error against the simulation {Mean(_truth, "0.00")} mm");
-            string folder = Path.Combine(Path.GetDirectoryName(Application.dataPath), "Recordings"), name = Path.Combine(folder, "tracking_" + System.DateTime.Now.ToString("yyyyMMdd_HHmmss"));
-            Directory.CreateDirectory(folder);
-            File.WriteAllText(name + ".csv", _csv.ToString());
-            File.WriteAllText(name + ".txt", Summary + "\n");
-            Debug.Log(Summary + "\n" + name);
+            File.WriteAllText(_name + ".csv", _csv.ToString());
+            File.WriteAllText(_name + ".txt", Summary + "\n");
+            Debug.Log(Summary + "\n" + _name);
             _csv = null;
         }
     }

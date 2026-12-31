@@ -65,7 +65,7 @@ namespace FishTank
             if (float.IsNaN(tracker.CornerErrorPx)) return "screen edge not found, show a bright picture on the monitor";
             if (_views.Any(v => Vector3.Distance(v.pose.EyeW, pose.EyeW) < minMoveMm)) return "move to another direction";
             if (before == null || before.Zip(markers, Vector2.Distance).Max() > maxMotionPx) return "hold still";
-            _views.Add(new LayoutSolver.View { pixels = markers.Concat(tracker.ScreenCornersPx).ToArray(), pose = pose });
+            _views.Add(new LayoutSolver.View { pixels = markers.Concat(tracker.ScreenCornersPx).ToArray(), pose = pose, camera = tracker.Calibration, crop = tracker.Crop });
             if (_views.Count == 1) _stamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
             string pictures = Path.Combine(Folder, "layout_" + _stamp);
             Directory.CreateDirectory(pictures);

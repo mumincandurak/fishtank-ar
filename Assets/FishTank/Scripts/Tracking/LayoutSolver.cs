@@ -19,6 +19,9 @@ namespace FishTank
             /// <summary>16 marker corners (ID 0-3) followed by the screen corners TL, TR, BR, BL, in pixels.</summary>
             public Vector2[] pixels;
             [NonSerialized] public CameraPose pose;
+            /// <summary>Camera of this view (crop); null: the common one.</summary>
+            [NonSerialized] public CameraCalibration camera;
+            public float crop = 1f;
         }
 
         public class Result
@@ -134,6 +137,7 @@ namespace FishTank
         static void Residuals(double[] p, int v, View view, ScreenConfig c, CameraCalibration cam, double[] r)
         {
             int o = Shared + 6 * v;
+            cam = view.camera ?? cam;
             double[] rot = Multiply(Rotation(p[o], p[o + 1], p[o + 2]), view.pose.r);
             for (int i = 0; i < Points; i++)
             {

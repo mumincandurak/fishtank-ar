@@ -33,6 +33,16 @@ namespace FishTank
             };
         }
 
+        /// <summary>Camera matrix for a picture that is scaled about its centre (another crop of the same lens). The distortion
+        /// is defined in normalised coordinates and stays the same.</summary>
+        public CameraCalibration Scaled(double s)
+        {
+            double mx = (width - 1) / 2.0, my = (height - 1) / 2.0;
+            var scaled = (CameraCalibration)MemberwiseClone();
+            scaled.k = new[] { s * k[0], s * k[1], s * (k[2] - mx) + mx, k[3], s * k[4], s * (k[5] - my) + my, k[6], k[7], k[8] };
+            return scaled;
+        }
+
         /// <summary>Normalised image coordinates (x/z, y/z) to a pixel, with distortion.</summary>
         public (double x, double y) ToPixel(double x, double y)
         {

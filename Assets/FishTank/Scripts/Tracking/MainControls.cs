@@ -37,9 +37,11 @@ namespace FishTank
         string ShortStatus()
         {
             string s = $"{tracker.MarkerCount}/4 markers" + (tracker.Pose == null ? "" : $"   {tracker.RmsPx:F1} px") + "   H: keys";
+            if (tracker.Crop != 1f) s = s.Replace("   H: keys", $"   crop {tracker.Crop:0.00}   H: keys");
             if (tracker.source != webcam) s += "   SIMULATION (V: camera)";
             else if (tracker.FrameIndex == 0 || !tracker.source.Status.StartsWith("camera 1")) s += "   " + tracker.source.Status;
             if (tracker.Problem != "") s += "\n" + tracker.Problem;
+            if (tracker.MarkerCount == 4 && tracker.RmsPx > 2) s += "\nthe markers do not fit: has a marker or the board moved? (L measures again)";
             if (layout.Message != "") s += "\n" + layout.Message;
             if (latency.Message != "") s += "\n" + latency.Message;
             if (recorder.Summary != "") s += "\n" + FirstLine(recorder.Summary, recorder.Recording ? 0 : 1);

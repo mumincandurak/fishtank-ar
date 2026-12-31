@@ -240,20 +240,89 @@ namespace FishTank.Tests
         }
 
         [Test]
+        public void EyeStaysWhenMarkersAreCovered([Values(2, 3)] int left, [Values(1f, 2.4f)] float layoutError)
+        {
+            // The real markers lie a little differently from the measured layout, as in the real setup.
+            ScreenConfig config = Config(), real = Config();
+            real.markerCentersWMm = config.markerCentersWMm.Select((m, i) => m + layoutError * new Vector2(0.6f - 0.4f * i, i % 2 == 0 ? 0.7f : -0.6f)).ToArray();
+            real.markerTilts = new[] { new Vector3(0f, 0.03f, 1.5f), new Vector3(0.02f, 0f, -1f), new Vector3(0f, 0f, 1f), new Vector3(0f, -0.03f, -1.5f) };
+            CameraCalibration cam = Calibration();
+            using var solver = new MarkerPoseSolver(cam);
+            void See(Vector3 eye, int markers)
+            {
+                CameraPose truth = CameraPose.LookAt(eye, Vector3.zero, Vector3.up);
+                solver.Markers.Clear();
+                for (int id = 0; id < markers; id++)
+                    solver.Markers[id] = real.MarkerCornersW(id).Select(p => { truth.TryProject(p, cam, out Vector2 px); return px; }).ToArray();
+            }
+            Vector3 at = new Vector3(280f, 20f, 760f);
+            See(at, 4);
+            Assert.IsTrue(solver.TrySolve(config, null, out CameraPose all));
+
+            // One picture with a half covered marker must not spoil what was learned.
+            solver.Markers[3] = solver.Markers[3].Select(c => c + new Vector2(3f, 3f)).ToArray();
+            Assert.IsTrue(solver.TrySolve(config, all.EyeW, out _));
+
+            See(at, left);
+            solver.useOffsets = false;
+            Assert.IsTrue(solver.TrySolve(config, all.EyeW, out CameraPose without));
+            solver.useOffsets = true;
+            Assert.IsTrue(solver.TrySolve(config, all.EyeW, out CameraPose with));
+            float jumpWithout = Vector3.Distance(all.EyeW, without.EyeW), jumpWith = Vector3.Distance(all.EyeW, with.EyeW);
+            TestContext.WriteLine($"jump {jumpWithout:F2} mm without, {jumpWith:F2} mm with offsets");
+            Assert.Greater(jumpWithout, 1f);
+            Assert.Less(jumpWith, 0.2f);
+
+            // Far from the place where they were learned the offsets must not be used.
+            Vector3 far = at + new Vector3(-100f, 0f, 0f);
+            See(far, left);
+            Assert.IsTrue(solver.TrySolve(config, far, out CameraPose moved));
+            solver.useOffsets = false;
+            Assert.IsTrue(solver.TrySolve(config, far, out CameraPose plain));
+            Assert.Less(Vector3.Distance(moved.EyeW, plain.EyeW), 1e-3f);
+        }
+
+        /// <summary>The phone changes the crop: the camera matrix must follow, in both directions, and not when it is unclear.</summary>
+        [Test]
+        public void CropOfThePhoneIsRecognised()
+        {
+            ScreenConfig config = Config();
+            CameraCalibration[] crops = CropDetector.Scales.Select(s => Calibration().Scaled(s)).ToArray();
+            using var solver = new MarkerPoseSolver(crops[0]);
+            var detector = new CropDetector();
+            void Show(Vector3 eye, int crop, int pictures)
+            {
+                CameraPose truth = CameraPose.LookAt(eye, Vector3.zero, Vector3.up);
+                for (int id = 0; id < 4; id++)
+                    solver.Markers[id] = config.MarkerCornersW(id).Select(p => { truth.TryProject(p, crops[crop], out Vector2 px); return px; }).ToArray();
+                for (int i = 0; i < pictures; i++)
+                    if (detector.Update(k => solver.ErrorWith(crops[k], config))) solver.Use(crops[detector.Current]);
+            }
+            Vector3 side = new Vector3(0f, -600f, 620f);
+            Show(side, 0, 10); Assert.AreEqual(0, detector.Current);
+            Show(side, 1, 2); Assert.AreEqual(0, detector.Current); // two pictures are not enough
+            Show(side, 1, 6); Assert.AreEqual(1, detector.Current);
+            Assert.IsTrue(solver.TrySolve(config, null, out CameraPose pose));
+            Assert.Less(Vector3.Distance(side, pose.EyeW), 0.2f);
+            Show(new Vector3(0f, 5f, 900f), 1, 10); Assert.AreEqual(1, detector.Current);
+            Show(side, 0, 10); Assert.AreEqual(0, detector.Current);
+        }
+
+        [Test]
         public void OnlySuddenTurnsOfThePictureAreUndone()
         {
             var turn = new OrientationLock();
             double t = 0;
             for (int a = 0; a <= 400; a += 8) Assert.IsFalse(turn.Update(a, t += 1 / 24.0)); // a hand, 190 degrees per second
-            Assert.AreEqual(0, turn.QuarterTurns);
+            Assert.IsFalse(turn.TurnedOver);
             Assert.IsTrue(turn.Update(400 + 180 + 5, t += 0.1));
-            Assert.AreEqual(2, turn.QuarterTurns);
+            Assert.IsTrue(turn.TurnedOver);
             Assert.IsFalse(turn.Update(400 + 180 + 8, t += 1 / 24.0));
-            Assert.IsTrue(turn.Update(400 + 270, t += 1 / 24.0));
-            Assert.IsTrue(turn.Portrait);
-            Assert.IsTrue(turn.Update(400, t += 1 / 24.0));
-            Assert.AreEqual(0, turn.QuarterTurns);
-            Assert.IsFalse(turn.Update(200, t += 5)); // not seen for long: may be the hand
+            Assert.IsFalse(turn.Update(400 + 180 + 80, t += 0.2)); // a fast hand must not change anything
+            Assert.IsTrue(turn.TurnedOver);
+            Assert.IsTrue(turn.Update(400 + 80, t += 1 / 24.0));
+            Assert.IsFalse(turn.TurnedOver);
+            Assert.IsFalse(turn.Update(300, t += 5)); // not seen for long: may be the hand
         }
 
         [Test]
