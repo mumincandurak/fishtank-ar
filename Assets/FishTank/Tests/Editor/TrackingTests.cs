@@ -106,7 +106,7 @@ namespace FishTank.Tests
                 using var gray = new Mat();
                 using var solver = new MarkerPoseSolver(c);
                 int seen = 0;
-                for (int k = 0; k < 20 && seen < 2; k++) // the trial watermark moves and can hide a marker
+                for (int k = 0; k < 100 && seen < 2; k++) // the trial watermark can hide a marker; it moves every 31 pictures
                 {
                     Imgproc.cvtColor(camera.Render(truth), gray, Imgproc.COLOR_RGBA2GRAY);
                     seen = solver.Detect(gray);
@@ -379,6 +379,24 @@ namespace FishTank.Tests
             filter.Reset();
             for (int i = 0; i < 90; i++) filter.Update(v * (i / 30f), Vector3.one * 0.6f, i / 30.0);
             Assert.Less(Vector3.Distance(filter.Position, v * (89 / 30f)), 0.05f); // no lag at constant velocity
+        }
+
+        [Test]
+        public void PredictionBetweenCameraPicturesIsSmoother()
+        {
+            var filter = new EyeKalmanFilter();
+            var rng = new System.Random(5);
+            Vector3 h1 = default, h2 = default, p1 = default, p2 = default;
+            float held = 0f, predicted = 0f;
+            for (int i = 0; i < 1200; i++) // drawn at 120 Hz, camera at 24 Hz, hand swinging at 0.4 Hz
+            {
+                double t = i / 120.0;
+                if (i % 5 == 0) filter.Update(new Vector3(120f * Mathf.Sin(2.513f * (float)t), -300f, 800f) + Noise(rng, 0.3f), Vector3.one, t);
+                Vector3 h = filter.Position, p = filter.PredictPosition(t);
+                if (i > 240) { held += (h - 2f * h1 + h2).sqrMagnitude; predicted += (p - 2f * p1 + p2).sqrMagnitude; }
+                h2 = h1; h1 = h; p2 = p1; p1 = p;
+            }
+            Assert.Less(Mathf.Sqrt(predicted), 0.5f * Mathf.Sqrt(held));
         }
 
         [Test]

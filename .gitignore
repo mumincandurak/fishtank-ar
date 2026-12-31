@@ -46,3 +46,8 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Recordings and photos: too large for the repository
+/docs/*.mov
+/docs/*.mp4
+/docs/*.HEIC

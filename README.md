@@ -5,9 +5,11 @@ Gebze Technical University campus. A hand-held calibrated phone plays the eye: f
 give its position, the virtual world is rendered for exactly that position with a hand-built off-axis projection, and
 the result replaces the monitor in the live video.
 
+Report: [`docs/REPORT.pdf`](docs/REPORT.pdf). The video is submitted separately.
+
 ## Pipeline
 
-1. Camera frame, 1280x720 at 30 fps (`WebcamFrameSource`)
+1. Camera frame, 1280x720, 30 fps requested, our iPhone delivers 24 (`WebcamFrameSource`)
 2. ArUco detection, DICT_4X4_50, IDs 0-3, sub-pixel corners (`MarkerPoseSolver`)
 3. Pose with `solvePnP` (IPPE, both solutions checked, then Levenberg-Marquardt). The lens distortion is part of the
    solver's camera model. Eye: `e = -R^T t` (`CameraPose`)
@@ -55,7 +57,7 @@ On macOS start Unity from a terminal, otherwise it may not get the camera permis
 | WASD or arrows, Q/E, R, T | simulated camera: move, closer/farther, reset, tour |
 | H | short text / all values and keys / no text |
 
-*True fish-tank mode:* open a second Game view, set it to *Display 2* and put it full screen on the physical monitor.
+*True fish-tank mode (macOS):* menu *FishTank > Window on the Monitor* covers the second monitor with the picture (the same menu item closes it). Before Play it shows a red border that must be visible on all four sides. Set *System Settings > Menu Bar > Automatically hide and show the menu bar* to *Always*, otherwise the menu bar can cover the top of the picture. A second Game view is not enough: its toolbar would shift the picture.
 
 Other scenes: `CampusWorld.unity` and `TunnelTest.unity` show the window alone with the keyboard as eye.
 All scenes can be rebuilt with the menu *FishTank*. Tests: *Window > General > Test Runner*, EditMode.

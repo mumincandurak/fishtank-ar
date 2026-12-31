@@ -37,7 +37,7 @@ namespace FishTank
         public float Crop => CropDetector.Scales[_crop.Current];
         MarkerPoseSolver _solver;
         Mat _gray;
-        double _lastPose = -10;
+        double _lastPose = -10, _lastPoseClock; // time of the source / of the program (sources may use another clock)
         bool _hasEye;
 
         public CameraCalibration Calibration { get; private set; }
@@ -178,6 +178,7 @@ namespace FishTank
                 Pose = pose;
                 RawEye = pose.EyeW;
                 _lastPose = time;
+                _lastPoseClock = Time.realtimeSinceStartupAsDouble;
                 _filter.calmAccel = calmAccel;
                 _filter.agileAccel = agileAccel;
                 _filter.Update(RawEye, measurementSigmaMm * (Mathf.Max(0.5f, RawEye.magnitude / 400f) * FewMarkers(_solver.UsedMarkers)), time);
@@ -196,6 +197,10 @@ namespace FishTank
         public bool TryGetEye(out Vector3 eyeW_mm)
         {
             eyeW_mm = filterEye ? FilteredEye : RawEye;
+            // Compositing needs the eye of the shown video picture. The monitor itself (compositing off) is drawn more
+            // often than the camera delivers pictures, so the eye keeps moving with its estimated velocity in between.
+            if (filterEye && _filter.IsRunning && compositor.blend == 0f)
+                eyeW_mm = _filter.PredictPosition(_lastPose + System.Math.Min(Time.realtimeSinceStartupAsDouble - _lastPoseClock, holdSec));
             return isActiveAndEnabled && _hasEye;
         }
     }

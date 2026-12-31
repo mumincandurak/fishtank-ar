@@ -24,21 +24,22 @@ Teslim: 8 Ocak 2027. Aşama A ve B'nin kodu bitti, gerçek kamerada marker'lar b
 - Önden bakınca düz harita gibi duruyordu. `Main.unity`: yükseklik abartması 2 -> 3, güneş alçaldı (uzun gölge). İki sahnede de: süzülen martılar, aşağı doğru kararan ahşap kenar. Balonlar Mümincan'ın isteğiyle kaldırıldı (eski gizli balon dahil).
 - Aynı merkeze alçalındı: zemin 480 -> 420 mm, ölçek 0,85 -> 1,05 mm/m, harita kayması 261 mm (önden 800 mm'den bakınca yaklaşık %30 büyük).
 - Önden, soldan ve sağdan önizleme resimleriyle karşılaştırıldı, 78 test geçti. **Play'de ve gerçek kamerayla denenmedi.**
-- `EyeIsRecoveredFromASimulatedPicture((520, 250, 480))` bir kez 1 marker bulup başarısız oldu, sonraki çalıştırmalarda geçti. Filigranın değişen yeri olabilir, doğrulanmadı.
+- Ara sıra kalan `EyeIsRecoveredFromASimulatedPicture` testi çözüldü: filigran her 31 karede bir yer değiştiriyor, test yalnızca 20 kare deniyordu (şimdi 100).
+- iPhone'un üçüncü kırpması bulundu: 0,77 (14:51 kaydının ilk 70 saniyesi). `CropDetector`e eklendi; kayıtta sanal dünyanın kaybolduğu 31-38. saniyelerde hata 10-12 px'ten yaklaşık 1 px'e indi. Telefonla canlı denenmedi.
 - Testler ve önizleme açık Unity'de `unity command` ile Play'e basmadan çalıştırılabiliyor.
 
-## Sıradaki adım: Mümincan
-0. Main'de Play: kampüse önden ve yandan bak, yakınlık iyi mi, martılar düzgün dönüyor mu?
-1. Tünel ve kampüsün üçer farklı açıdan ekran görüntüsü (rapor şekilleri).
-2. Gerçek fish-tank modunu dene (+5).
-3. Paralı OpenCV sürümü kararı (videodan önce).
+## Teslim malzemesi (31.12)
+- **Video:** `~/Desktop/fishtank_video.mp4` (2:03, 1080p, sessiz, İngilizce başlıklı). İki ekran kaydından kesildi; pencerenin kaydığı veya kaybolduğu anlar çıkarıldı.
+- **Rapor:** `docs/REPORT.md` -> `docs/REPORT.pdf` (5 sayfa, sınır 8), görseller `docs/figures/`.
 
-## Sonra Claude'un yapacakları
-- `Recordings/` içindeki yeni kayıtları incele (artık her görünümün resmi de `layout_*/` klasöründe). Poz kaybı sürüyorsa CSV'deki `pose` sütunundan başla.
-- `docs/REPORT_DRAFT.md` içindeki [TODO] yerlerini doldur.
+## Sıradaki adım: Mümincan
+1. Telefonla 1-2 dakika dene: yeni 0,77 kırpmasıyla pencere artık kaybolmuyor mu?
+2. Raporu oku, videoyu izle.
+3. Demo provası: telefonu başkası gezdirsin.
+4. İsteğe bağlı: menü çubuğu gizliyken fish-tank çekimi (tünel de olsun).
 
 ## Açık konular
 - Kamera 24 fps veriyor (ödev metni 30 istiyor, puan tablosu "15 fps or more" diyor). USB kablo ve parlak ışık denenmedi; macOS üzerinden 30'a sabitlemek işe yaramadı.
-- Deneme sürümünün filigranı marker'ları kapatabiliyor. Paralı sürüm Mümincan'ın kararı.
-- Bonus: gerçek fish-tank modu (+5) kodda var (Display 2), denenmedi. Örtüşme ve ışık (+3) yapılmadı.
-- Kalan teslimler: rapor (en fazla 8 sayfa), 2–3 dakikalık video, canlı demo.
+- Deneme sürümünün filigranı marker'ları kapatabiliyor. Paralı sürüm alınmayacak.
+- Bonus: gerçek fish-tank modu (+5) çalışıyor, videoda ve raporda var. Örtüşme ve ışık (+3) yapılmadı.
+- Kalan teslimler: raporun ve videonun son kontrolü, canlı demo.

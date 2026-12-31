@@ -2,7 +2,7 @@
 
 CSE 462/562 Augmented Reality, Term Project, Fall 2026
 
-> Draft. **[TODO]** marks numbers and figures that still have to come from the real setup. Do not fill them with simulation results.
+Mümincan Durak, source code: https://github.com/mumincandurak/fishtank-ar
 
 ## 1. System overview
 
@@ -10,7 +10,9 @@ A 15.8-inch portable monitor lies flat on a table and acts as a window. A hand-h
 
 Two steps are done once: camera calibration (Section 3) and the window model (Section 4). Four steps run on every picture: marker detection and pose, eye position with filter, off-axis rendering, and compositing (Sections 5 to 8). The program is written in Unity 6 with OpenCV for Unity. The projection matrix, the homography, the Kalman filter and the layout optimisation are our own code; marker detection and PnP come from OpenCV.
 
-*[TODO Figure 1: photo of the setup next to the composited output]*
+![](figures/setup.jpg)
+
+*Figure 1. The setup: laptop and monitor with four markers. The laptop shows the simulated camera of Section 10. The phone took this photo, so it is not visible.*
 
 ## 2. Coordinate frames
 
@@ -33,13 +35,15 @@ Chessboard with 5 × 7 inner corners and 29 mm squares, 16 pictures at 1280 × 7
 
 The horizontal field of view is about 43°, so the camera has to stay roughly 60 to 90 cm away to see all markers.
 
+**The phone changes its crop.** The camera matrix is only valid for the picture it was calibrated with. The iPhone sometimes delivers a wider picture and changes between crops by itself. Two pictures from the same position differed by a pure scale of 0.894 about the centre (0.2 px residual); in a later recording the scale was 0.77 for more than a minute. With the wrong matrix the marker error rises to 3 to 12 px and the window jumps or disappears. The program therefore keeps one matrix per known crop and takes the one with which the markers fit clearly better in four successive pictures. Within one crop the best scale still varied by a few percent, which we attribute to autofocus.
+
 ## 4. Window model
 
-The visible area measures 350 × 197 mm (ruler). The screen corners in W are (±175, ±98.5, 0). Four ArUco markers (DICT_4X4_50, IDs 0 to 3, about 40 mm) are glued above and below the screen.
+The visible area measures about 350 × 197 mm with a ruler and 351.1 × 196.3 mm with the method below. The screen corners in W are therefore (±175.6, ±98.1, 0). Four ArUco markers (DICT_4X4_50, IDs 0 to 3, 40.5 mm) are glued above and below the screen.
 
-Measuring marker centres with a ruler is accurate to about 1 mm, which is more than one pixel in the image. We therefore measure the layout with the camera itself. From 20 pictures taken from different directions we estimate together: the camera pose of every picture, position and angle of every marker, the height of the marker plane, and the screen size. The sum of squared reprojection errors of all marker and screen corners is minimised with Levenberg-Marquardt; Huber weights limit the influence of wrong corners. The ruler measurement of the screen width gives the scale.
+Measuring marker centres with a ruler is accurate to about 1 mm, which is more than one pixel in the image. We therefore measure the layout with the camera itself. From pictures taken from different directions we estimate together: the camera pose of every picture, position, angle, height and tilt of every marker, and the screen size. The sum of squared reprojection errors of all marker and screen corners is minimised with Levenberg-Marquardt; Huber weights limit the influence of wrong corners. The ruler measurement of the screen width gives the scale.
 
-*[TODO: final layout and its reprojection error]*
+The tilt turned out to be necessary. The cardboard is not flat: the markers lean by 4° to 12°. With a flat model the error stayed at 1.98 px; with tilts it fell to 0.80 px, and two halves of the pictures gave the same layout. The final layout comes from 12 pictures with an error of 0.48 px at the markers and 0.39 px at the screen corners. These are errors of the fit, not of new pictures; Section 10 gives those.
 
 ## 5. Marker detection and pose
 
@@ -50,6 +54,10 @@ A planar target allows two poses. IPPE returns both. We refine each with Levenbe
 If the error exceeds 0.8 px, the pose is solved again without each corner in turn. If leaving out one corner halves the error, that corner was wrong, for example because a finger covers it.
 
 **What went wrong first.** With an 8 px refinement window the reprojection error on the real setup stayed near 3 px, although the simulation gave 0.3 px. Back-projecting the corners onto the table showed that only corners facing the monitor were wrong: the window reached the black bezel and pulled them 2 to 4 mm towards it. With a window of 0.3 marker cells the error of these corners in a photo of the setup fell from 4.4 to 0.2 px.
+
+In the video the detector still joined marker and bezel sometimes and moved a side by 1.5 to 5 mm. Every side is now measured again from the inside of the marker outwards: the first dark-to-bright step is the marker edge, the bezel comes later. Lines are fitted to these points and intersected. On 120 synthetic views made from the setup photo the corner error fell from 1.01 to 0.18 px.
+
+**Hidden markers.** When a marker disappeared, the eye jumped by about 10 mm, because small constant corner errors no longer averaged out. While all four markers are visible, the program learns these errors and subtracts them when a marker is missing, but only near the same viewpoint (fully within 10 mm, not at all beyond 40 mm).
 
 ## 6. Eye position and filter
 
@@ -91,23 +99,41 @@ The four screen corners are projected with the pose. A homography maps the camer
 
 **Tunnel.** A wireframe tunnel whose front edges are the screen edges, cubes at 10 cm, 50 cm and 2 m, and a ground grid. It proves the geometry.
 
-**Campus.** A miniature of the Gebze Technical University campus. Ground plan, roads and tracks come from OpenStreetMap; buildings were modelled from photos, and their heights are partly estimated. Trains, cars and people move. The wooden frame around the opening is a near reference that makes the parallax easy to see.
+**Campus.** A miniature of the Gebze Technical University campus. Ground plan, roads and tracks come from OpenStreetMap; buildings were modelled from photos, and their heights are partly estimated. Trains, cars and people move. The wooden frame around the opening is a near reference that makes the parallax easy to see. Seen from above, the first version looked like a flat map. Heights are therefore exaggerated three times and the sun is low, so that long shadows show the volume; clouds and gulls form a layer between window and ground.
 
-*[TODO Figure 2: tunnel from three viewpoints. Figure 3: campus from three viewpoints]*
+![](figures/tunnel.jpg)
+
+*Figure 2. Tunnel test from three viewpoints. The yellow front edge lies on the screen edge; the 10 cm, 50 cm and 2 m cubes shift by different amounts.*
+
+![](figures/campus.jpg)
+
+*Figure 3. The campus from the front, from the left and from a strong angle on the right. The red text is the watermark of the OpenCV for Unity trial version.*
+
+**True fish-tank mode.** The same render texture can cover the monitor itself, so the raw camera video already looks correct without compositing (Figure 4). The monitor is redrawn more often than the camera delivers pictures. Here the eye therefore moves on with the velocity of the Kalman filter between two pictures. In a simulated hand movement of 0.4 Hz this reduced the roughness of the motion (RMS second difference) from 9.2 to 2.3 mm. With compositing this is not done, because the eye must belong to the displayed picture.
+
+![](figures/fishtank.jpg)
+
+*Figure 4. True fish-tank mode: raw camera pictures of the monitor. The blue strip at the top is the menu bar of macOS.*
 
 ## 10. Evaluation
 
 | Quantity | Result |
 |---|---|
 | Calibration RMS | 0.287 px |
-| Marker reprojection error | [TODO] px |
-| Screen corners, projected and detected | [TODO] px |
-| Eye jitter, still camera, before filter (x, y, z) | [TODO] mm |
-| Eye jitter, still camera, after filter (x, y, z) | [TODO] mm |
-| Camera frame rate | [TODO] fps (24 fps in first tests) |
-| Rendering frame rate | [TODO] fps |
-| Tracking time per picture | [TODO] ms |
-| Latency from light to program | [TODO] ms |
+| Marker reprojection error | 1.04 px |
+| Screen corners, distance projected to detected | 1.00 px |
+| Eye jitter, still camera, before filter (x, y, z) | 0.008 / 0.019 / 0.018 mm |
+| Eye jitter, still camera, after filter (x, y, z) | 0.007 / 0.019 / 0.017 mm |
+| Frame-to-frame step of the eye, before filter | 0.006 / 0.009 / 0.011 mm |
+| Frame-to-frame step of the eye, after filter | 0.002 / 0.003 / 0.004 mm |
+| Camera frame rate | 24 fps |
+| Rendering frame rate | 175 fps |
+| Tracking time per picture | 15.9 ms |
+| Latency from light to program | 145 ms (median of 12, 123 to 157) |
+
+Except for calibration and latency, all values come from one recording of 241 pictures with a fixed phone; a pose was found in every picture, although one marker was missing in 124 of them.
+
+**Is the filter useful?** With a fixed camera the noise is already very small, and the filter hardly changes its spread. It reduces the steps between successive pictures, which are visible as trembling, to about a third. The jitter of a hand-held camera cannot be separated from the real movement of the hand and was not measured.
 
 **Method.** Jitter is the standard deviation of the eye over 10 s with a fixed camera; the spread of frame-to-frame steps is given as well. For the corner error the screen edges are detected in the picture without using the markers' accuracy: the strongest brightness step across each edge at 48 points, a line fit per side, and the intersections of the lines. For the latency the computer screen changes from black to white and the time until the brightness in the camera picture passes the middle level is measured; the delay of the final display is not included.
 
@@ -115,7 +141,10 @@ The four screen corners are projected with the pose. A homography maps the camer
 
 ## 11. Limitations
 
-- The phone delivered 24 instead of 30 pictures per second in our tests, although it offers a 30 fps mode. The program itself needs a few milliseconds per picture.
+- The phone delivered 24 instead of the required 30 pictures per second, although it offers a 30 fps mode. Tracking needs 15.9 ms per picture, so the program itself could follow 30 fps.
+- Fast movements blur the markers, and near views cut them off. With one or two markers the window can visibly leave the screen edge for a moment. Such moments were cut from the video.
+- An unknown crop of the phone would still make the window jump or disappear.
+- In fish-tank mode the picture follows the camera with the full latency of at least 145 ms.
 - The video arrives wirelessly. In the campus network the delay was clearly visible; it disappeared with the phone's own hotspot.
 - The trial version of OpenCV for Unity draws a moving watermark that sometimes hides a marker. Two markers on one side of the screen give a much weaker pose than four.
 - Autofocus could not be locked and changes K slightly.

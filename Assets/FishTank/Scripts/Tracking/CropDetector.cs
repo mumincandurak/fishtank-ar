@@ -10,8 +10,11 @@ namespace FishTank
     /// </summary>
     public class CropDetector
     {
-        /// <summary>Scale against the calibrated picture. 0.66 was only seen in two pictures.</summary>
-        public static readonly float[] Scales = { 1f, 0.894f, 0.66f };
+        /// <summary>
+        /// Scale against the calibrated picture. 0.77 was measured over 60 s of a recording (90 pictures, 0.74 to 0.80);
+        /// 0.66 was only seen in two pictures.
+        /// </summary>
+        public static readonly float[] Scales = { 1f, 0.894f, 0.77f, 0.66f };
         /// <summary>Below this error the present crop is not questioned, px.</summary>
         public double goodPx = 1.0;
         public double clearlyBetter = 0.6;
