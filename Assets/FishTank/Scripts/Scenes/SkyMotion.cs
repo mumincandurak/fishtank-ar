@@ -2,12 +2,13 @@ using UnityEngine;
 
 namespace FishTank
 {
-    /// <summary>Simple motion for sky objects: drift with wrap-around or gentle bobbing.</summary>
+    /// <summary>Simple motion for sky objects: drift with wrap-around, gentle bobbing or turning about the vertical.</summary>
     public class SkyMotion : MonoBehaviour
     {
         public Vector3 driftMmPerSec;
         public float wrapXMm;
         public float bobMm;
+        public float spinDegPerSec;
 
         Vector3 _base;
 
@@ -21,6 +22,7 @@ namespace FishTank
             Vector3 p = _base;
             p.z += bobMm * Mathf.Sin(Time.time * 0.8f);
             transform.localPosition = p;
+            if (spinDegPerSec != 0f) transform.localRotation = Quaternion.Euler(0f, 0f, spinDegPerSec * Time.time);
         }
     }
 }

@@ -37,4 +37,6 @@ Göz yana kayınca **kamera dönmez**, yalnız frustum eğilir. Kamerayı ekrana
 - Yer planı OpenStreetMap'ten (`tools/fetch_osm.py`, `osm_to_unity.py` → `Data/campus.json`), ölçek 1 m = 1,54 mm. Yer düzlemi ekranın 700 mm arkasında.
 - Bina biçimleri fotoğraflara bakılarak elle modellendi. Kat yükseklikleri ve küçük ayrıntılar tahmindir, ölçülmedi.
 - Ekran kenarındaki ahşap çerçeve (50 mm derin) yakın bir referans verir: göz oynayınca kampüse göre kayar, derinlik hissinin çoğu bu paralakstan gelir.
+- Pencerenin yaklaşık 200 mm arkasındaki martılar ve bulutlar ara derinlik katmanıdır. Ekranda görünen nokta s = p + (e − p)·z/(e_z + z) olduğundan (z: ekranın arkasındaki derinlik), göz Δe kayınca nokta Δe·z/(e_z + z) kayar: farklı derinlikler farklı hızda kayar.
+- Ana sahnede yükseklikler 3 kat abartılıdır; gerçek oranlarla kampüs yukarıdan düz harita gibi görünür.
 - Marmaray, arabalar ve yayalar hareketlidir. Kelebek ekrandan **dışarı** uçar (z_W > 0), fakat her karede göz-ekran piramidinin içinde tutulur. Piramidin dışına çıkan bir nesne ekran kenarında kesilir ve yanılsama bozulur.

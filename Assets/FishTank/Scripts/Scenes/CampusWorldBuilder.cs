@@ -78,7 +78,7 @@ namespace FishTank
             BuildHoleWalls();
             BuildWallLogos();
             BuildSky();
-            BuildBalloon();
+            BuildGulls();
         }
 
         /// <summary>Unity z of a height above the ground, given in real metres and exaggerated.</summary>
@@ -536,7 +536,9 @@ namespace FishTank
         {
             // Inner faces lie exactly on the screen edges, like the cut through a wooden desk.
             float x = config.screenWidthMm / 2f, y = config.screenHeightMm / 2f, t = 12f;
-            Color[] layers = { Hex(0x9A6B42), Hex(0xB98A5C), Hex(0xA67A4E), Hex(0xBD9064), Hex(0x8F6239) };
+            Color[] wood = { Hex(0x9A6B42), Hex(0xB98A5C), Hex(0xA67A4E), Hex(0xBD9064), Hex(0x8F6239) };
+            // Less room light reaches the lower part of the hole.
+            Color[] layers = Enumerable.Range(0, 20).Select(i => Shade(wood[i / 4], Mathf.Lerp(1.15f, 0.55f, i / 19f))).ToArray();
             var b = new ColorMeshBuilder();
             for (int i = 0; i < layers.Length; i++)
             {
@@ -619,7 +621,7 @@ namespace FishTank
 
             float seed = Range(0f, 1f);
             // Drawn back to front. The shadow plane lies just above the roofs, shifted along the sun direction.
-            float drop = groundZMm - 45f - cloudZ;
+            float drop = Mathf.Min(groundZMm - 45f, ZAt(26f)) - cloudZ;
             Vector3 sun = sunDirection / sunDirection.z;
             Layer(sun * drop, 1.05f, new Color(seed, 0f, 0f, 0.33f));
             for (int i = 0; i < 5; i++)
@@ -634,21 +636,45 @@ namespace FishTank
             return mesh;
         }
 
-        /// <summary>Balloon outside the screen rectangle: visible only from a side angle.</summary>
-        void BuildBalloon()
+        /// <summary>A few gulls gliding in a circle between the window and the campus.</summary>
+        void BuildGulls()
         {
-            float x = config.screenWidthMm / 2f;
-
-            // Seen when the eye is far to the right and looks past the left edge.
             var b = new ColorMeshBuilder();
-            b.AddEllipsoid(Vector3.zero, new Vector3(28f, 28f, 32f), 12, 8, Hex(0xE63946), Hex(0xFFF3D6), Hex(0xF4A62A), Hex(0xFFF3D6));
-            b.AddBox(new Vector3(-6f, -6f, 40f), new Vector3(6f, 6f, 49f), Hex(0x8B5E3C));
-            foreach (float sx in new[] { -5f, 5f }) foreach (float sy in new[] { -5f, 5f })
-                b.AddBox(new Vector3(sx - 0.4f, sy - 0.4f, 24f), new Vector3(sx + 0.4f, sy + 0.4f, 40f), Hex(0x5B4636));
-            GameObject balloon = b.ToObject("Hidden Balloon", transform, solidMaterial, ShadowCastingMode.Off);
-            balloon.transform.localPosition = new Vector3(-x - 200f, 5f, 340f);
-            balloon.transform.localScale = Vector3.one * 1.25f;
-            balloon.AddComponent<SkyMotion>().bobMm = 5f;
+            const int count = 6;
+            for (int i = 0; i < count; i++)
+            {
+                float turn = (i + Range(-0.25f, 0.25f)) / count;
+                Vector2 at = Polar(turn, Range(42f, 75f));
+                // Flying counterclockwise (forward = +y of the bird), banked towards the centre.
+                b.Transform = Matrix4x4.TRS(new Vector3(at.x, at.y, Range(-30f, 30f)),
+                    Quaternion.Euler(0f, 0f, turn * 360f) * Quaternion.Euler(0f, 18f, 0f), Vector3.one * 1.1f);
+                AddGull(b);
+            }
+            GameObject flock = b.ToObject("Gulls", transform, movingMaterial);
+            flock.transform.localPosition = new Vector3(20f, 45f, 200f);
+            flock.AddComponent<SkyMotion>().spinDegPerSec = 14f;
+        }
+
+        /// <summary>Gull about 14 mm wide, forward = +y.</summary>
+        static void AddGull(ColorMeshBuilder b)
+        {
+            Color white = Hex(0xF7F7F4), grey = Hex(0xC3C9CE), tip = Hex(0x33373B);
+            b.AddEllipsoid(Vector3.zero, new Vector3(0.7f, 2.4f, 0.6f), 8, 6, white);
+            foreach (float s in new[] { -1f, 1f })
+            {
+                Vector3 front = new Vector3(0f, 1.1f, -0.2f), back = new Vector3(0f, -0.7f, -0.2f);
+                Vector3 elbowF = new Vector3(3.4f * s, 1.7f, -1.2f), elbowB = new Vector3(3.4f * s, 0.1f, -1.2f);
+                Vector3 endF = new Vector3(5.8f * s, 0.8f, -0.9f), endB = new Vector3(5.4f * s, -0.1f, -0.9f), point = new Vector3(7.2f * s, -0.7f, -0.7f);
+                TwoSided(b, front, elbowF, elbowB, grey); TwoSided(b, front, elbowB, back, grey);
+                TwoSided(b, elbowF, endF, endB, grey); TwoSided(b, elbowF, endB, elbowB, grey);
+                TwoSided(b, endF, point, endB, tip);
+            }
+        }
+
+        static void TwoSided(ColorMeshBuilder b, Vector3 p, Vector3 q, Vector3 r, Color color)
+        {
+            b.AddTriangle(p, q, r, color);
+            b.AddTriangle(p, r, q, color);
         }
 
         GameObject MeshObject(string name, Mesh mesh, Transform parent)

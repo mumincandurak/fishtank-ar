@@ -857,7 +857,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1762517806}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.12414151, y: -0.24672918, z: -0.031886585, w: 0.96057117}
+  m_LocalRotation: {x: -0.16309711, y: -0.31151947, z: -0.0543657, w: 0.9345584}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 0.99999994, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1029,12 +1029,12 @@ MonoBehaviour:
   solidMaterial: {fileID: 2100000, guid: c6f6bf308054d4739b00bf4c6eba09b1, type: 2}
   cloudMaterial: {fileID: 2100000, guid: 4a33699224b4a4782a421dd9127bd997, type: 2}
   logoMaterial: {fileID: 2100000, guid: 554f777a2c81e4df090d0d6f84839fbe, type: 2}
-  sunDirection: {x: -0.55, y: 0.3, z: 1}
+  sunDirection: {x: -0.75, y: 0.45, z: 1}
   movingMaterial: {fileID: 2100000, guid: d4d4ec8d641de4fe090e5bcaa144c440, type: 2}
-  groundZMm: 480
-  metersToMm: 0.85
-  heightExaggeration: 2
-  mapShiftMm: {x: 0, y: 255}
+  groundZMm: 420
+  metersToMm: 1.05
+  heightExaggeration: 3
+  mapShiftMm: {x: 0, y: 261}
   groundSizeMm: 16000
   detailRadiusM: 900
   carCount: 110

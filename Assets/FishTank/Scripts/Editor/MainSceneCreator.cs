@@ -79,9 +79,13 @@ namespace FishTank.EditorTools
             // The phone sees the window from about 70 cm and from the front: nearer ground, smaller scale, campus centre
             // in that direction. (CampusWorld.unity keeps the close-up view.)
             var campus = worlds.GetComponentInChildren<CampusWorldBuilder>(true) ?? worlds.worlds[0].root.GetComponentInChildren<CampusWorldBuilder>(true);
-            campus.groundZMm = 480f;
-            campus.metersToMm = 0.85f;
-            campus.mapShiftMm = new Vector2(0f, 255f);
+            campus.groundZMm = 420f;
+            campus.metersToMm = 1.05f;
+            campus.mapShiftMm = new Vector2(0f, 261f);
+            // From above the model looks like a flat map: higher buildings and a lower sun with longer shadows.
+            campus.heightExaggeration = 3f;
+            campus.sunDirection = new Vector3(-0.75f, 0.45f, 1f);
+            campus.transform.parent.GetComponentInChildren<Light>(true).transform.rotation = Quaternion.LookRotation(campus.sunDirection);
             foreach (WorldSwitcher.World w in worlds.worlds) w.root.transform.SetParent(worlds.transform, false);
             RenderSettings.ambientLight = CampusSceneCreator.Ambient;
             AssetDatabase.SaveAssets();
