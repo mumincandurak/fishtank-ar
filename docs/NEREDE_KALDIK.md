@@ -29,7 +29,7 @@ Teslim: 8 Ocak 2027. Aşama A ve B'nin kodu bitti, gerçek kamerada marker'lar b
 - Testler ve önizleme açık Unity'de `unity command` ile Play'e basmadan çalıştırılabiliyor.
 
 ## Teslim malzemesi (31.12)
-- **Video:** `~/Desktop/fishtank_video.mp4` (2:03, 1080p, sessiz, İngilizce başlıklı). İki ekran kaydından kesildi; pencerenin kaydığı veya kaybolduğu anlar çıkarıldı.
+- **Video:** `docs/fishtank_video.mp4` (2:03, 1080p, müzikli, İngilizce başlıklı; git dışında). Teams dosyaları: `~/Desktop/Teslim/`. İki ekran kaydından kesildi; pencerenin kaydığı veya kaybolduğu anlar çıkarıldı.
 - **Rapor:** `docs/REPORT.md` -> `docs/REPORT.pdf` (5 sayfa, sınır 8), görseller `docs/figures/`.
 
 ## Sıradaki adım: Mümincan
